@@ -19,7 +19,12 @@ thin driver runs
   4. BOARD-AGREEMENT PROBES, GATE-WIRED (the R16/R25 lesson: out-of-gate
              probes are where defects live) —
              python3 watchy_agreement.py and python3 mppt_agreement.py,
-             run iff the third-party ground-truth tree is present; each
+             run iff the ground-truth files the probes read are present
+             (content-based check: an unmaterialized/empty wyred-t9y
+             view fails it and triggers the loud SKIP banner); before
+             the probes run, the ground-truth revision is pinned on
+             stdout (wyred-t9y HEAD or 'uncommitted', per-submodule
+             SHAs, cm4io zip sha256); each
              probe exits nonzero unless the agreement it measures meets
              its recorded floors (Watchy: component overlap >= 0.9535,
              net-partition 1.000000, 0 disagreeing pairs; MPPT:
@@ -45,6 +50,7 @@ Exit 0 iff every stage that ran passed.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -71,6 +77,18 @@ PROBES = (
      "mppt_2420_hc_reva.l2.json vs the Libre Solar MPPT 2420 HC board "
      "PCB (LVS golden) and shipped BOM CSVs "
      "(third-party/libre-solar-mppt-2420-hc)"),
+)
+
+# Probe-readiness is CONTENT-based, not directory-based: third-party may be
+# a symlink into a wyred-t9y checkout whose view/ has not been materialized
+# yet (or was wiped), in which case the directory can exist but be empty.
+# Judge readiness by the ground-truth files the probes actually read, so an
+# unmaterialized view triggers the loud SKIP banner instead of confusing
+# probe failures.
+PROBE_REQUIRED_FILES = (
+    THIRD_PARTY / "watchy" / "Watchy.kicad_pcb",
+    THIRD_PARTY / "libre-solar-mppt-2420-hc" / "kicad"
+    / "mppt-2420-hc.kicad_pcb",
 )
 
 
@@ -103,12 +121,17 @@ def _run(label: str, argv, cwd: str, env_extra=None) -> float:
     return dt
 
 
-def _skip_probes_warning() -> None:
+def _skip_probes_warning(missing) -> None:
     bang = "!" * 72
     print(bang)
     print("!!! SKIPPED: board-agreement probes (stage 4)")
-    print("!!! third-party ground-truth tree not present at:")
+    print("!!! third-party ground-truth tree not usable at:")
     print("!!!     %s" % THIRD_PARTY)
+    print("!!! required ground-truth files missing:")
+    for p in missing:
+        print("!!!     %s" % p)
+    print("!!! (unmaterialized wyred-t9y view? run `python3 materialize.py`")
+    print("!!!  in the wyred-t9y checkout, or set WYRED_THIRD_PARTY)")
     print("!!! NOT VERIFIED against exogenous ground truth:")
     for script, what in PROBES:
         print("!!!   - %s: %s" % (script, what))
@@ -119,6 +142,52 @@ def _skip_probes_warning() -> None:
     print("!!! net-partition 1.000000, 0 disagreeing pairs).")
     print(bang)
     print(flush=True)
+
+
+def _print_ground_truth_pin() -> None:
+    """Audit-trail pin: one or two lines naming exactly which revision of
+    the ground truth the agreement probes are about to measure against.
+
+    The third-party tree is normally a wyred-t9y `view/` (materialized,
+    manifest-verified); pin it by the wyred-t9y HEAD if committed (else
+    'uncommitted'), each pinned submodule SHA, and the manifest's cm4io
+    zip sha256 (cm4io is download-on-materialize, so the zip hash IS its
+    revision).  Prints a single fallback line if the tree is not a
+    wyred-t9y view.
+    """
+    root = THIRD_PARTY.resolve().parent          # wyred-t9y repo = view/..
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        print("[ground-truth] %s (not a wyred-t9y view: no manifest.json "
+              "to pin a revision from)" % THIRD_PARTY, flush=True)
+        return
+
+    def _git(*gargs) -> str:
+        try:
+            res = subprocess.run(["git", "-C", str(root)] + list(gargs),
+                                 capture_output=True, text=True)
+        except OSError:
+            return ""
+        return res.stdout.strip() if res.returncode == 0 else ""
+
+    head = _git("rev-parse", "HEAD")
+    if head:
+        rev = head + ("+dirty" if _git("status", "--porcelain") else "")
+    else:
+        rev = "uncommitted"
+    try:
+        cm4io = json.loads(manifest_path.read_text())[
+            "designs"]["rpi-cm4io"]["source"]["zip_sha256"]
+    except (ValueError, KeyError):
+        cm4io = "unknown"
+    pins = []
+    for line in _git("submodule", "status").splitlines():
+        parts = line.strip().lstrip("+-U").split()
+        if len(parts) >= 2:
+            pins.append("%s@%s" % (Path(parts[1]).name, parts[0][:12]))
+    print("[ground-truth] wyred-t9y @ %s; cm4io zip sha256=%s"
+          % (rev, cm4io))
+    print("[ground-truth] pins: %s" % " ".join(pins), flush=True)
 
 
 def main(argv=None) -> int:
@@ -164,7 +233,9 @@ def main(argv=None) -> int:
              corpus, "--engine-src", ENGINE_REPO],
             cwd, env_extra={"PYTHONPATH": str(AUDIT_SRC)})))
 
-        if THIRD_PARTY.is_dir():
+        missing = [p for p in PROBE_REQUIRED_FILES if not p.is_file()]
+        if not missing:
+            _print_ground_truth_pin()
             probe_env = {"WYRED_THIRD_PARTY": str(THIRD_PARTY),
                          "WYRED_OUT_DIR": str(out),
                          "WYRED_HARNESS_SRC": str(HARNESS_SRC)}
@@ -175,9 +246,9 @@ def main(argv=None) -> int:
                     env_extra=probe_env)))
             probes_note = "board-agreement probes RAN and passed"
         else:
-            _skip_probes_warning()
+            _skip_probes_warning(missing)
             probes_note = ("board-agreement probes SKIPPED "
-                           "(third-party tree absent)")
+                           "(third-party ground truth absent)")
 
     total = time.monotonic() - t_all
     print("-" * 72)

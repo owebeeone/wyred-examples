@@ -1,0 +1,24 @@
+{
+  "artifact": "placement_keepout",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "AntennaKeepout"
+      },
+      "id": "ant_clearance",
+      "kind": "keepout",
+      "params": {
+        "zone": "antenna_area"
+      },
+      "subjects": [
+        "rf"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

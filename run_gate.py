@@ -16,6 +16,19 @@ thin driver runs
              --engine-src ../wyred   (the consumer-trust half: rebuild
              honesty, external-baseline re-derivation + tamper gates,
              lifecycle/connlock re-derivation, engine crosscheck);
+  3b. TESTPLAN + BENCH-SEAM PROBES, GATE-WIRED (WyredPlanTestplan; the F1
+             gate) — python3 run_testplan_probes.py. Re-emits the corpus into
+             its OWN temp tree (never into out/, so the census goldens and the
+             other stages are untouched), asserts the only-when-declared
+             testplan invariant + byte-identical fixture reproduction + the
+             elaboration/emit negatives + build determinism, and — closing F1 —
+             drives the downstream wyred-bench consumer (wyred_bench.card +
+             .compare, subprocess, PYTHONPATH -> wyred-bench/src) over the
+             FRESHLY EMITTED watchy_v1_bench.testplan.json so the engine's FLAT
+             signal expect shape and the bench reader can never drift silently
+             again. Stage-when-present: a loud SKIP if the probe script or the
+             goldens it guards are absent; the bench sub-check itself loud-SKIPs
+             if the sibling wyred-bench checkout is absent.
   4. BOARD-AGREEMENT PROBES, GATE-WIRED (the R16/R25 lesson: out-of-gate
              probes are where defects live) —
              python3 watchy_agreement.py and python3 mppt_agreement.py,
@@ -30,9 +43,60 @@ thin driver runs
              net-partition 1.000000, 0 disagreeing pairs; MPPT:
              component overlap >= 0.9826, net-partition 1.000000, 0
              disagreeing pairs — the floors live IN the probes, next to
-             what they measure). When the tree is absent the probes are
-             SKIPPED with a loud warning naming exactly what was not
-             verified — never silently.
+             what they measure). The Watchy PLACEMENT demonstration
+             (WyredPlanPlacement 2.3) joins this same probe group with the
+             same content-based readiness + ground-truth pin: watchy_
+             placement_agreement.py emits the WatchyV1Placed intent
+             (subclass of the golden watchy_v1) and measures
+             watchy_v1_placed.placement.json against the real board's
+             GEOMETRY (USB on the east edge, crystals near the MCU, LDO
+             near the battery), then runs the all-codes-must-fire negative
+             battery (every reserved PLACEMENT_* code, each doctoring
+             caught). When the tree is absent the probes are SKIPPED with a
+             loud warning naming exactly what was not verified — never
+             silently.
+  4b. SPICE OP-ORACLE POWER-TREE PROBE, GATE-WIRED (WyredPlanSpice 2.3) —
+             grouped with the board-agreement probes because ngspice IS an
+             exogenous ground truth. python3 run_spice_probe.py emits its OWN
+             spice-modelled corpus (spice_probe/, a mirror of
+             corpus/intent_02_power_tree.py) into a probe-private tree, has
+             ngspice compute the DC operating point, and grades every declared
+             rail with the harness op-oracle (VIN=12V, +5V=5V, +3V3=3.3V within
+             ±2% sim tol) — AND proves the committed wrong-divider NEGATIVE
+             (spice_power_tree_bad) fires SPICE_RAIL_OFF every run (a defect
+             that stops being caught fails the run). It never lands artifacts
+             in out/, so the census goldens and the other stages are untouched.
+             Readiness is ngspice on PATH / WYRED_NGSPICE (the board-probe
+             precedent): absent → a loud SKIP naming both the unverified rails
+             and the unexercised negative, never a silent green.
+  5. PLACEMENT-AGREEMENT ORACLE, GATE-WIRED (WyredPlanPlacement 2.2) — the
+             stage AFTER the board-agreement probes and BEFORE the kicad
+             round-trip, per WyredPlanIndex rule 3's canonical order (emit →
+             gate → audit → board-agreement → placement-agreement → kicad
+             round-trip). It scans the emitted tree for *.placement.json and,
+             for each, measures the realized board against the declared
+             near/edge/keepout/thermal/separation constraints via a subprocess
+             to the harness checker (python3
+             ../wyred-harness/harness/placement_agreement.py). Stage-when-
+             present: a placement artifact whose realized board + role→refdes
+             correspondence table are absent gets a loud SKIP banner naming what
+             was not verified; when the corpus declares NO placement (today's
+             case) no *.placement.json is emitted and the stage passes
+             VACUOUSLY with a one-line note — this is what keeps today's gate
+             green.
+  6. KICAD ROUND-TRIP ORACLE, GATE-WIRED (WyredPlanKicadExport 2.2 — the
+             last stage in the canonical order) —
+             python3 kicad_roundtrip.py, run iff the sibling wyred-kicad
+             checkout + its footprint map are present (content-based
+             readiness, the probe precedent). For every emitted L2 it
+             exports a KiCad netlist to a TEMP dir (never into out/),
+             has KiCad's OWN engine realize it back into a board, and
+             differences the re-extraction against the source L2 with an
+             exact-partition bar (a KEXPORT_ROUNDTRIP_DISAGREE is a
+             gate-red nonzero exit). When the wyred-kicad checkout is
+             absent it is SKIPPED with a loud banner; when the KiCad
+             toolchain is absent the round-trip degrades loudly
+             (KEXPORT_TOOLCHAIN_UNAVAILABLE) rather than a silent green.
 
 as subprocesses over the shared artifact directory (./out by default),
 failing on the FIRST nonzero exit. This driver imports nothing from
@@ -52,6 +116,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -69,6 +134,19 @@ AUDIT_SRC = WORKSPACE / "wyred-audit" / "src"
 THIRD_PARTY = Path(os.environ.get("WYRED_THIRD_PARTY")
                    or WORKSPACE / "third-party")
 
+# --- Testplan + bench-seam probes stage (WyredPlanTestplan; the F1 gate) ------
+# run_testplan_probes.py re-emits the golden corpus into its OWN temp tree
+# (never into out/, so the census goldens and other stages are untouched),
+# asserts the only-when-declared testplan invariant + byte-identical fixture
+# reproduction + testplan negatives/determinism, and — the F1 gate — drives the
+# downstream wyred-bench consumer (card + compare) over the FRESHLY EMITTED
+# watchy_v1_bench.testplan.json so the engine-emitted signal expect shape and
+# the bench reader can never drift silently again. Stage-when-present (the
+# PROBE_REQUIRED_FILES precedent): a loud SKIP banner if the probe script or the
+# goldens it guards against are absent. Composition is subprocess-only.
+RUN_TESTPLAN_PROBES = HERE / "run_testplan_probes.py"
+GOLDENS = WORKSPACE / "wyred-contract" / "goldens" / "ga019"
+
 PROBES = (
     ("watchy_agreement.py",
      "watchy_v1_reva.l2.json vs the real Watchy board "
@@ -77,6 +155,11 @@ PROBES = (
      "mppt_2420_hc_reva.l2.json vs the Libre Solar MPPT 2420 HC board "
      "PCB (LVS golden) and shipped BOM CSVs "
      "(third-party/libre-solar-mppt-2420-hc)"),
+    ("watchy_placement_agreement.py",
+     "watchy_v1_placed.placement.json (WatchyV1Placed subclasses the golden "
+     "watchy_v1) vs the real Watchy board GEOMETRY: USB on the east edge, "
+     "crystals near the MCU, LDO near the battery -- plus the all-codes-must-"
+     "fire negative battery (every PLACEMENT_* code, doctoring caught)"),
 )
 
 # Probe-readiness is CONTENT-based, not directory-based: third-party may be
@@ -90,6 +173,60 @@ PROBE_REQUIRED_FILES = (
     THIRD_PARTY / "libre-solar-mppt-2420-hc" / "kicad"
     / "mppt-2420-hc.kicad_pcb",
 )
+
+# --- KiCad round-trip oracle stage (WyredPlanKicadExport step 2.2) -----------
+# The LAST stage in the canonical order (WyredPlanIndex rule 3: emit -> gate ->
+# audit -> board-agreement probes -> placement-agreement -> kicad round-trip);
+# placement-agreement (step 2.2) now precedes it as the first post-probe stage.
+# Stage-when-present: it runs iff the
+# sibling wyred-kicad checkout + its footprint map are present (content-based
+# readiness, the PROBE_REQUIRED_FILES precedent), else a loud SKIP banner naming
+# what was not verified. Composition is subprocess-only -- kicad_roundtrip.py
+# drives the export/round-trip/differential CLIs; this driver imports nothing
+# from wyred-kicad, and the round-trip writes to a TEMP dir, never into out/
+# (the no-new-emit-artifacts invariant; goldens stay byte-identical).
+KICAD_SRC = Path(os.environ.get("WYRED_KICAD_SRC") or WORKSPACE / "wyred-kicad")
+KICAD_ROUNDTRIP = HERE / "kicad_roundtrip.py"
+KICAD_REQUIRED_FILES = (
+    KICAD_SRC / "wyred_kicad" / "differential.py",
+    KICAD_SRC / "wyred_kicad" / "roundtrip.py",
+    KICAD_SRC / "footprints" / "ga019.map.json",
+)
+
+# --- Placement-agreement oracle stage (WyredPlanPlacement step 2.2) ----------
+# The stage BETWEEN the board-agreement probes and the kicad round-trip
+# (WyredPlanIndex rule 3 canonical order). Composition is subprocess-only:
+# run_gate invokes the harness checker CLI; this driver imports nothing from the
+# harness, meeting it only at *.placement.json + board files on disk.
+# PLACEMENT_BOARDS registers each placement artifact THIS gate's corpus emits
+# into out/ against its realized board + explicit role->refdes correspondence
+# table (WyredPlacementSemantics §1). It stays EMPTY: the run_gate (golden)
+# corpus declares no placement, so no *.placement.json lands in out/ and the
+# stage is vacuous (the one-line note that keeps today's gate green).
+#
+# The WyredPlanPlacement step-2.3 Watchy DEMONSTRATION is NOT wired here: it
+# lives in its OWN corpus (placement_watchy_corpus/, whose WatchyV1Placed
+# subclasses the golden watchy_v1) and so never emits into this gate's out/.
+# It is instead a standalone board-agreement probe (watchy_placement_agreement
+# .py in PROBES) that emits its corpus to a temp tree and measures the real
+# Watchy board itself -- the "watchy_agreement.py-style probe" the plan asks
+# for, sharing the same content-based readiness + ground-truth pin.
+PLACEMENT_AGREEMENT = HARNESS_SRC / "placement_agreement.py"
+PLACEMENT_BOARDS = ()   # (artifact_stem, board_path, correspondence_path, desc)
+
+# --- SPICE DC operating-point power-tree probe (WyredPlanSpice step 2.3) ------
+# A gate-wired physics probe on its OWN spice-modelled corpus (spice_probe/, a
+# mirror of corpus/intent_02_power_tree.py) — the "watchy/mppt probe" pattern:
+# run_spice_probe.py emits that corpus into a probe-private temp tree, has
+# ngspice compute the DC operating point, and grades every declared rail with
+# the harness op-oracle (VIN=12V, +5V=5V, +3V3=3.3V within ±2% sim tol), AND
+# proves the committed wrong-divider NEGATIVE fires SPICE_RAIL_OFF every run.
+# It never lands artifacts in out/, so the census goldens and the other stages
+# are untouched. Readiness is EXOGENOUS-ground-truth (ngspice on PATH /
+# WYRED_NGSPICE), the board-probe precedent: absent -> a loud SKIP naming both
+# the unverified rails and the unexercised negative, never a silent green.
+SPICE_PROBE = HERE / "run_spice_probe.py"
+NGSPICE_ENV = "WYRED_NGSPICE"          # same override spice_run.find_ngspice reads
 
 
 def _run(label: str, argv, cwd: str, env_extra=None) -> float:
@@ -121,6 +258,22 @@ def _run(label: str, argv, cwd: str, env_extra=None) -> float:
     return dt
 
 
+def _skip_testplan_probes_warning(missing) -> None:
+    bang = "!" * 72
+    print(bang)
+    print("!!! SKIPPED: testplan + bench-seam probes (run_testplan_probes.py)")
+    print("!!! required files missing:")
+    for p in missing:
+        print("!!!     %s" % p)
+    print("!!! NOT VERIFIED this run: that exactly one *.testplan.json emits")
+    print("!!! (only-when-declared), reproduces the committed fixture byte-for-")
+    print("!!! byte, and is read by the wyred-bench card + compare consumer")
+    print("!!! without a shape mismatch (the F1 seam), plus the testplan")
+    print("!!! elaboration/emit negatives + build determinism. Never silent.")
+    print(bang)
+    print(flush=True)
+
+
 def _skip_probes_warning(missing) -> None:
     bang = "!" * 72
     print(bang)
@@ -142,6 +295,126 @@ def _skip_probes_warning(missing) -> None:
     print("!!! net-partition 1.000000, 0 disagreeing pairs).")
     print(bang)
     print(flush=True)
+
+
+def _skip_kicad_warning(missing) -> None:
+    bang = "!" * 72
+    print(bang)
+    print("!!! SKIPPED: KiCad round-trip oracle (kicad round-trip stage)")
+    print("!!! sibling wyred-kicad checkout not usable; required files missing:")
+    for p in missing:
+        print("!!!     %s" % p)
+    print("!!! (set WYRED_KICAD_SRC to a wyred-kicad checkout to enable)")
+    print("!!! NOT VERIFIED this run: that every emitted L2 exports to a KiCad")
+    print("!!! netlist which KiCad's OWN engine realizes back to the same")
+    print("!!! connectivity (exact-partition round-trip differential). The")
+    print("!!! emit/gate/audit stages passed, but the exporter round-trip was")
+    print("!!! not exercised. Never a silent skip.")
+    print(bang)
+    print(flush=True)
+
+
+def _skip_placement_warning(skipped) -> None:
+    bang = "!" * 72
+    print(bang)
+    print("!!! SKIPPED: placement-agreement for %d placement artifact(s)"
+          % len(skipped))
+    print("!!! a .placement.json was emitted but its realized board and/or")
+    print("!!! role->refdes correspondence table is not configured/present:")
+    for art, entry in skipped:
+        if entry is None:
+            print("!!!   - %s: no board registered "
+                  "(WyredPlanPlacement 2.3 wires it)" % art.name)
+        else:
+            print("!!!   - %s: board/table missing (%s, %s)"
+                  % (art.name, entry[0], entry[1]))
+    print("!!! NOT VERIFIED this run: that the laid-out board satisfies these")
+    print("!!! declared placement constraints (near/edge/keepout/thermal/")
+    print("!!! separation). Never a silent skip.")
+    print(bang)
+    print(flush=True)
+
+
+def _ngspice_binary():
+    """ngspice readiness for the SPICE probe stage — the SAME resolution
+    ``spice_run.find_ngspice`` uses (``WYRED_NGSPICE`` override, else ``PATH``),
+    reimplemented with stdlib only so this driver keeps importing nothing from
+    the harness. An explicit ``WYRED_NGSPICE`` that does not resolve means
+    ngspice is absent (the harness treats an unresolvable explicit request as
+    not-found), so the readiness check and the probe's own check agree."""
+    override = os.environ.get(NGSPICE_ENV)
+    if override:
+        resolved = shutil.which(override)
+        if resolved:
+            return resolved
+        if os.path.isfile(override) and os.access(override, os.X_OK):
+            return override
+        return None
+    return shutil.which("ngspice")
+
+
+def _skip_spice_probe_warning() -> None:
+    bang = "!" * 72
+    print(bang)
+    print("!!! SKIPPED: SPICE DC operating-point power-tree probe "
+          "(WyredPlanSpice 2.3)")
+    print("!!! ngspice was NOT found (PATH / %s)." % NGSPICE_ENV)
+    print("!!! NOT VERIFIED this run:")
+    print("!!!   - positive power tree (spice_power_tree): rails VIN=12.0V, "
+          "+5V=5.0V,")
+    print("!!!     +3V3=3.3V vs the ngspice DC operating point (±2% sim tol);")
+    print("!!!   - the committed NEGATIVE (spice_power_tree_bad): the "
+          "wrong-divider")
+    print("!!!     3.3V regulator was NOT exercised, so SPICE_RAIL_OFF was NOT")
+    print("!!!     proven to fire this run.")
+    print("!!! Install ngspice (brew install ngspice) or set %s to a binary "
+          "to verify." % NGSPICE_ENV)
+    print(bang)
+    print(flush=True)
+
+
+def _run_placement_stage(out, cwd, py, timings) -> str:
+    """Placement-agreement stage: measure emitted *.placement.json against
+    their realized boards via the harness checker (subprocess-only).
+
+    No placement artifacts -> vacuous one-line note, stage passes (today's
+    corpus). Some artifacts -> verify each with a registered+present board;
+    loud-SKIP any whose board/table is absent. A checker nonzero exit fails
+    the run (via _run)."""
+    artifacts = sorted(Path(out).glob("*.placement.json"))
+    if not artifacts:
+        print("=" * 72)
+        print("[placement-agreement] no *.placement.json in the emitted tree; "
+              "stage vacuous (corpus declares no placement constraints)")
+        print("=" * 72, flush=True)
+        return "placement-agreement stage vacuous (no placement artifacts)"
+
+    registry = {stem: (board, corr, desc)
+                for (stem, board, corr, desc) in PLACEMENT_BOARDS}
+    verified = 0
+    skipped = []
+    for art in artifacts:
+        stem = art.name[: -len(".placement.json")]
+        entry = registry.get(stem)
+        board = Path(entry[0]) if entry else None
+        corr = Path(entry[1]) if entry else None
+        if entry and board.is_file() and corr.is_file():
+            label = "placement-agreement (%s)" % stem
+            timings.append((label, _run(
+                label, [py, PLACEMENT_AGREEMENT, "--placement", art,
+                        "--board", board, "--correspondence", corr], cwd)))
+            verified += 1
+        else:
+            skipped.append((art, entry))
+    if skipped:
+        _skip_placement_warning(skipped)
+    if verified and not skipped:
+        return "placement-agreement RAN (%d artifact(s) verified)" % verified
+    if verified:
+        return ("placement-agreement PARTIAL (%d verified, %d SKIPPED)"
+                % (verified, len(skipped)))
+    return ("placement-agreement SKIPPED (%d artifact(s), no realized board)"
+            % len(skipped))
 
 
 def _print_ground_truth_pin() -> None:
@@ -233,6 +506,23 @@ def main(argv=None) -> int:
              corpus, "--engine-src", ENGINE_REPO],
             cwd, env_extra={"PYTHONPATH": str(AUDIT_SRC)})))
 
+        # Testplan + bench-seam probes (the F1 gate): run_testplan_probes.py
+        # re-emits the corpus to its OWN temp tree and drives the wyred-bench
+        # consumer over the freshly emitted testplan. Stage-when-present; a
+        # nonzero exit fails the run (via _run).
+        tp_missing = [p for p in (RUN_TESTPLAN_PROBES, GOLDENS)
+                      if not p.exists()]
+        if not tp_missing:
+            label = "3b testplan + bench seam (run_testplan_probes.py)"
+            timings.append((label, _run(
+                label, [py, RUN_TESTPLAN_PROBES], cwd,
+                env_extra={"PYTHONPATH": str(ENGINE_SRC)})))
+            testplan_note = "testplan + bench-seam probes RAN and passed"
+        else:
+            _skip_testplan_probes_warning(tp_missing)
+            testplan_note = ("testplan + bench-seam probes SKIPPED "
+                             "(run_testplan_probes.py or goldens absent)")
+
         missing = [p for p in PROBE_REQUIRED_FILES if not p.is_file()]
         if not missing:
             _print_ground_truth_pin()
@@ -250,12 +540,57 @@ def main(argv=None) -> int:
             probes_note = ("board-agreement probes SKIPPED "
                            "(third-party ground truth absent)")
 
+        # SPICE DC operating-point power-tree probe (WyredPlanSpice 2.3): the
+        # gate-wired physics probe (emit -> gate -> spice), grouped with the
+        # exogenous-ground-truth probes since ngspice IS an exogenous ground
+        # truth. Present -> run_spice_probe.py grades the positive rails and
+        # proves the committed negative fires SPICE_RAIL_OFF (a nonzero exit
+        # fails the run); absent -> a loud SKIP naming the unverified rails AND
+        # the unexercised negative. It imports the harness op-oracle the way the
+        # board probes import kicad_adapter (wyred-examples is the integration
+        # point) and reaches the engine + ngspice only as subprocesses.
+        ngspice = _ngspice_binary()
+        if ngspice is not None:
+            label = "spice op-oracle probe (run_spice_probe.py)"
+            timings.append((label, _run(
+                label, [py, SPICE_PROBE], cwd,
+                env_extra={"WYRED_HARNESS_SRC": str(HARNESS_SRC)})))
+            spice_note = "spice op-oracle power-tree probe RAN and passed"
+        else:
+            _skip_spice_probe_warning()
+            spice_note = ("spice op-oracle power-tree probe SKIPPED "
+                          "(ngspice absent)")
+
+        # Placement-agreement oracle: the stage AFTER the board-agreement
+        # probes and BEFORE the kicad round-trip (WyredPlanIndex rule 3
+        # canonical order). Subprocess-only to the harness checker; vacuous
+        # one-liner when the corpus declared no placement (today's case),
+        # loud SKIP for any placement artifact whose realized board is absent.
+        placement_note = _run_placement_stage(out, cwd, py, timings)
+
+        # KiCad round-trip oracle: the last stage, first post-probe. Same
+        # neutral cwd; subprocess-only; writes only to its own temp dir.
+        kicad_missing = [p for p in KICAD_REQUIRED_FILES if not p.is_file()]
+        if not kicad_missing:
+            label = "5 kicad round-trip (kicad_roundtrip.py)"
+            timings.append((label, _run(
+                label, [py, KICAD_ROUNDTRIP], cwd,
+                env_extra={"WYRED_KICAD_SRC": str(KICAD_SRC),
+                           "WYRED_OUT_DIR": str(out)})))
+            kicad_note = "kicad round-trip oracle RAN"
+        else:
+            _skip_kicad_warning(kicad_missing)
+            kicad_note = ("kicad round-trip oracle SKIPPED "
+                          "(wyred-kicad checkout absent)")
+
     total = time.monotonic() - t_all
     print("-" * 72)
     for label, dt in timings:
         print("  %-42s %6.2fs" % (label, dt))
     print("  %-42s %6.2fs" % ("total", total))
-    print("RUN_GATE: PASS (%s)" % probes_note)
+    print("RUN_GATE: PASS (%s; %s; %s; %s; %s)"
+          % (testplan_note, probes_note, spice_note, placement_note,
+             kicad_note))
     return 0
 
 

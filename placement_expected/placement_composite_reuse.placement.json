@@ -1,0 +1,40 @@
+{
+  "artifact": "placement_composite_reuse",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "left",
+        "module": "ProxPair"
+      },
+      "id": "left.ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 5.0
+      },
+      "subjects": [
+        "left.a",
+        "left.b"
+      ]
+    },
+    {
+      "declared_by": {
+        "instance": "right",
+        "module": "ProxPair"
+      },
+      "id": "right.ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 5.0
+      },
+      "subjects": [
+        "right.a",
+        "right.b"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

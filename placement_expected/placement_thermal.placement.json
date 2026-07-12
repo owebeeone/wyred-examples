@@ -1,0 +1,24 @@
+{
+  "artifact": "placement_thermal",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "RegulatorThermal"
+      },
+      "id": "reg_copper",
+      "kind": "thermal",
+      "params": {
+        "copper_mm2": 150.0
+      },
+      "subjects": [
+        "reg"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

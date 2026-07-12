@@ -1,0 +1,33 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "AntennaKeepout"
+      },
+      "id": "ant_clearance",
+      "kind": "keepout",
+      "params": {
+        "zone": "antenna_area"
+      },
+      "subjects": [
+        "rf"
+      ]
+    }
+  ],
+  "rails": [],
+  "roles": [
+    {
+      "id": "rf",
+      "kind": "antenna"
+    }
+  ],
+  "series": "A"
+}

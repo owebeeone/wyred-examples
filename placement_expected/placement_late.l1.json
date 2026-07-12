@@ -1,0 +1,38 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "LateBound"
+      },
+      "id": "ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 6.5
+      },
+      "subjects": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "rails": [],
+  "roles": [
+    {
+      "id": "a",
+      "kind": "part_a"
+    },
+    {
+      "id": "b",
+      "kind": "part_b"
+    }
+  ],
+  "series": "A"
+}

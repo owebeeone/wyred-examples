@@ -1,0 +1,40 @@
+{
+  "artifact": "placement_example",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "UsbAtEdge"
+      },
+      "id": "near_pmu_mcu",
+      "kind": "near",
+      "params": {
+        "max_mm": 8.0
+      },
+      "subjects": [
+        "pmu",
+        "mcu"
+      ]
+    },
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "UsbAtEdge"
+      },
+      "id": "usb_edge",
+      "kind": "edge",
+      "params": {
+        "side": "south",
+        "tol_mm": 1.0
+      },
+      "subjects": [
+        "usb"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

@@ -1,0 +1,9 @@
+* wyred spice deck: spice_fix_confess
+* engine=ga019-trivial-1 deck_format=0
+* stamp={"locks": {}, "series": "A"}
+* not_simulated: 1 (see spice_fix_confess.cir.json)
+* nodes:
+*   GND -> 0
+RR1 VIN 0 1k
+VV1 VIN 0 12
+.end

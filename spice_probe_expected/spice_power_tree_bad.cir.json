@@ -1,0 +1,26 @@
+{
+  "artifact": "spice_power_tree_bad",
+  "modelled": {
+    "C1": "C",
+    "C2": "C",
+    "C3": "C",
+    "C4": "C",
+    "PS1": "V",
+    "R1": "R",
+    "R2": "R",
+    "U1": "subckt:LDO_40K_10K",
+    "U2": "subckt:LDO_30K_10K"
+  },
+  "node_map": {
+    "+3V3": "P3V3",
+    "+5V": "P5V",
+    "GND": "0",
+    "VIN": "VIN"
+  },
+  "not_simulated": [],
+  "path": "cir_confession",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "artifact": "placement_late",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "LateBound"
+      },
+      "id": "ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 6.5
+      },
+      "subjects": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

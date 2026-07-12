@@ -1,0 +1,69 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "left",
+        "module": "ProxPair"
+      },
+      "id": "left.ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 5.0
+      },
+      "subjects": [
+        "left.a",
+        "left.b"
+      ]
+    },
+    {
+      "declared_by": {
+        "instance": "right",
+        "module": "ProxPair"
+      },
+      "id": "right.ab",
+      "kind": "near",
+      "params": {
+        "max_mm": 5.0
+      },
+      "subjects": [
+        "right.a",
+        "right.b"
+      ]
+    }
+  ],
+  "rails": [],
+  "roles": [
+    {
+      "id": "left",
+      "kind": "prox_pair"
+    },
+    {
+      "id": "left.a",
+      "kind": "part_a"
+    },
+    {
+      "id": "left.b",
+      "kind": "part_b"
+    },
+    {
+      "id": "right",
+      "kind": "prox_pair"
+    },
+    {
+      "id": "right.a",
+      "kind": "part_a"
+    },
+    {
+      "id": "right.b",
+      "kind": "part_b"
+    }
+  ],
+  "series": "A"
+}

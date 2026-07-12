@@ -1,0 +1,43 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [
+    {
+      "name": "GND"
+    }
+  ],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "MainsSelvSeparation"
+      },
+      "id": "mains_selv",
+      "kind": "separation",
+      "params": {
+        "min_mm": 6.0
+      },
+      "subjects": [
+        "VAC_L",
+        "GND"
+      ]
+    }
+  ],
+  "rails": [
+    {
+      "name": "VAC_L",
+      "volts": 230.0
+    }
+  ],
+  "roles": [
+    {
+      "id": "psu",
+      "kind": "mains_psu"
+    }
+  ],
+  "series": "A"
+}

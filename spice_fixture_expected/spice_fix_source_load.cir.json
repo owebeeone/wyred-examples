@@ -1,0 +1,17 @@
+{
+  "artifact": "spice_fix_source_load",
+  "modelled": {
+    "R1": "R",
+    "V1": "V"
+  },
+  "node_map": {
+    "GND": "0",
+    "VIN": "VIN"
+  },
+  "not_simulated": [],
+  "path": "cir_confession",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

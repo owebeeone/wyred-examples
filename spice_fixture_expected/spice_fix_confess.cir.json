@@ -1,0 +1,23 @@
+{
+  "artifact": "spice_fix_confess",
+  "modelled": {
+    "R1": "R",
+    "V1": "V"
+  },
+  "node_map": {
+    "GND": "0",
+    "VIN": "VIN"
+  },
+  "not_simulated": [
+    {
+      "kind": "asic",
+      "reason": "no_model",
+      "refdes": "U1"
+    }
+  ],
+  "path": "cir_confession",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

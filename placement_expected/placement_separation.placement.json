@@ -1,0 +1,25 @@
+{
+  "artifact": "placement_separation",
+  "constraints": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "MainsSelvSeparation"
+      },
+      "id": "mains_selv",
+      "kind": "separation",
+      "params": {
+        "min_mm": 6.0
+      },
+      "subjects": [
+        "VAC_L",
+        "GND"
+      ]
+    }
+  ],
+  "path": "placement",
+  "stamp": {
+    "locks": {},
+    "series": "A"
+  }
+}

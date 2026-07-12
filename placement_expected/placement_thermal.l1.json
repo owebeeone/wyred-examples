@@ -1,0 +1,33 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "RegulatorThermal"
+      },
+      "id": "reg_copper",
+      "kind": "thermal",
+      "params": {
+        "copper_mm2": 150.0
+      },
+      "subjects": [
+        "reg"
+      ]
+    }
+  ],
+  "rails": [],
+  "roles": [
+    {
+      "id": "reg",
+      "kind": "power_regulator"
+    }
+  ],
+  "series": "A"
+}

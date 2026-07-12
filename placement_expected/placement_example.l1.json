@@ -1,0 +1,66 @@
+{
+  "allocation": {
+    "entries": [],
+    "lock_groups": [],
+    "solver_version": "ga019-trivial-1"
+  },
+  "grounds": [
+    {
+      "name": "GND"
+    }
+  ],
+  "layer": 1,
+  "placement": [
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "UsbAtEdge"
+      },
+      "id": "usb_edge",
+      "kind": "edge",
+      "params": {
+        "side": "south",
+        "tol_mm": 1.0
+      },
+      "subjects": [
+        "usb"
+      ]
+    },
+    {
+      "declared_by": {
+        "instance": "",
+        "module": "UsbAtEdge"
+      },
+      "id": "near_pmu_mcu",
+      "kind": "near",
+      "params": {
+        "max_mm": 8.0
+      },
+      "subjects": [
+        "pmu",
+        "mcu"
+      ]
+    }
+  ],
+  "rails": [
+    {
+      "name": "+3V3",
+      "volts": 3.3
+    }
+  ],
+  "roles": [
+    {
+      "id": "usb",
+      "kind": "usb_port"
+    },
+    {
+      "id": "pmu",
+      "kind": "watchy_pmu"
+    },
+    {
+      "id": "mcu",
+      "kind": "watchy_mcu"
+    }
+  ],
+  "series": "A"
+}

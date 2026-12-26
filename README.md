@@ -64,3 +64,9 @@ Not yet migrated from the ga019 tree:
   the workspace proper is pending. `run_gate.py` and the probes already
   resolve through the symlink / `$WYRED_THIRD_PARTY`, so the move needs
   no code change here.
+
+## Whole boards
+
+`boards/` describes physical boards: outline, placement rules, copper and lettering.
+`boards/saved/` holds the positions and tracks chosen for them. Build and check them with
+`../wyred-3d/.venv/bin/python run_board_tests.py` (needs KiCad; see `../wyred-3d/README.md`).

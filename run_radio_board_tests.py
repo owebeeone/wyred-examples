@@ -35,6 +35,8 @@ BOARDS = {
     "esp32_s31": ("Esp32S31", "esp32_s31_board", "esp32-s31-wroom-1-n16r8v",
                   "IO36 IO37 IO60 IO61", "IO61", ("IO33", "IO34"), 6.0)}
 
+NO_BODY = {"wyred:testpoint_pad"}                      # bare copper, nothing to draw
+
 _READ = """
 import json, sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1])
@@ -191,6 +193,14 @@ def names(circuit, rows, texts):
     return count, wrong
 
 
+def without_shape(made):
+    """Footprints on a finished board that the 3D model can only draw as a plain box."""
+    from wyred_3d import generate, models
+    found = {p["library"] for p in made["footprints"].values()}
+    scene = {"components": [{"id": n, "ref": n, "footprint": n} for n in found]}
+    return found - set(models.choose(scene, generate.part_models()))
+
+
 def one_board(python, source, emit, tmp):
     """Build and read one board. Everything it finds, for the caller to print in order."""
     name, circuit_name, module, startup, boot, usb, aerial = BOARDS[source]
@@ -223,6 +233,9 @@ def one_board(python, source, emit, tmp):
     faults = circuit_faults(circuit, startup, boot, usb)
     told.append((not faults, "reset, boot, USB, surge diodes and start-up pins are as Espressif asks %s"
                  % (faults or "")))
+    boxes = without_shape(json.loads((out / (name + ".footprints.json")).read_text()))
+    told.append((boxes <= NO_BODY, "every part has a shape in the 3D model %s"
+                 % (sorted(boxes - NO_BODY) or "")))
     volts, bad = supply_faults(circuit, module)
     told.append((not bad, "the supply gives %.2f V, and enough current %s" % (volts, bad or "")))
 

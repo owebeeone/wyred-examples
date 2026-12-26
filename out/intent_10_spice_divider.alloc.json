@@ -12,16 +12,19 @@
       {
         "chosen_by": "solver",
         "part": "10k",
+        "path": "div/top",
         "refdes": "R1"
       },
       {
         "chosen_by": "solver",
         "part": "10k",
+        "path": "div/low",
         "refdes": "R2"
       },
       {
         "chosen_by": "solver",
         "part": "100k",
+        "path": "div/load",
         "refdes": "R3"
       }
     ],
@@ -29,11 +32,13 @@
       {
         "chosen_by": "solver",
         "part": "VSRC-12V",
+        "path": "src",
         "refdes": "V1"
       }
     ]
   },
   "connector_pinout": [],
+  "release": "sha256:0883a33cb01c27fa3a89dd6c5a9d2fbaa366099364733a223143fdcc308b290b",
   "series": "A",
   "solver_version": "ga019-trivial-1",
   "stamp": {

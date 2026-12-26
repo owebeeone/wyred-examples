@@ -1,0 +1,16 @@
+{
+  "design": "intent_06_module_reuse",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "I2C0/pullup/scl": "R2",
+    "I2C0/pullup/sda": "R1",
+    "mcu": "U1",
+    "mcu/pwr/decouple/1": "C1",
+    "s1/sensor": "U2",
+    "s1/sensor/pwr/decouple/1": "C2",
+    "s2/sensor": "U3",
+    "s2/sensor/pwr/decouple/1": "C3",
+    "supply": "PS1"
+  },
+  "release": "sha256:547add108641fae962aa2ecd5c78130c041d860cf998591a762b7189bb8b7903"
+}

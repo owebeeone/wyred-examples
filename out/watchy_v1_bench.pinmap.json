@@ -167,6 +167,7 @@
       "authored": true,
       "kind": "antenna",
       "l1_role": "antenna",
+      "path": "antenna",
       "refdes": "AE1",
       "terminals": [
         {
@@ -188,6 +189,7 @@
       "authored": false,
       "for_demand": "accel",
       "kind": "capacitor",
+      "path": "accel/bulk",
       "refdes": "C1",
       "terminals": [
         {
@@ -209,6 +211,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/bulk",
       "refdes": "C10",
       "terminals": [
         {
@@ -230,6 +233,7 @@
       "authored": false,
       "for_demand": "vsense",
       "kind": "capacitor",
+      "path": "vsense/filter",
       "refdes": "C11",
       "terminals": [
         {
@@ -251,6 +255,7 @@
       "authored": false,
       "for_demand": "usb",
       "kind": "capacitor",
+      "path": "usb/vbus_decouple",
       "refdes": "C12",
       "terminals": [
         {
@@ -272,6 +277,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd_spi_1",
       "refdes": "C13",
       "terminals": [
         {
@@ -293,6 +299,7 @@
       "authored": false,
       "for_demand": "motor",
       "kind": "capacitor",
+      "path": "motor/snubber",
       "refdes": "C14",
       "terminals": [
         {
@@ -314,6 +321,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd_spi_2",
       "refdes": "C15",
       "terminals": [
         {
@@ -335,6 +343,7 @@
       "authored": false,
       "for_demand": "x40",
       "kind": "capacitor",
+      "path": "x40/load_p",
       "refdes": "C16",
       "terminals": [
         {
@@ -356,6 +365,7 @@
       "authored": false,
       "for_demand": "x32",
       "kind": "capacitor",
+      "path": "x32/load_p",
       "refdes": "C17",
       "terminals": [
         {
@@ -377,6 +387,7 @@
       "authored": false,
       "for_demand": "x32",
       "kind": "capacitor",
+      "path": "x32/load_n",
       "refdes": "C18",
       "terminals": [
         {
@@ -398,6 +409,7 @@
       "authored": false,
       "for_demand": "x40",
       "kind": "capacitor",
+      "path": "x40/load_n",
       "refdes": "C19",
       "terminals": [
         {
@@ -419,6 +431,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/en_delay",
       "refdes": "C2",
       "terminals": [
         {
@@ -440,6 +453,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/boost_in",
       "refdes": "C20",
       "terminals": [
         {
@@ -461,6 +475,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/flying_cap",
       "refdes": "C21",
       "terminals": [
         {
@@ -482,6 +497,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/prevgh_cap",
       "refdes": "C22",
       "terminals": [
         {
@@ -503,6 +519,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_5",
       "refdes": "C23",
       "terminals": [
         {
@@ -524,6 +541,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_18",
       "refdes": "C24",
       "terminals": [
         {
@@ -545,6 +563,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_20",
       "refdes": "C25",
       "terminals": [
         {
@@ -566,6 +585,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_22",
       "refdes": "C26",
       "terminals": [
         {
@@ -587,6 +607,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_24",
       "refdes": "C27",
       "terminals": [
         {
@@ -608,6 +629,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/panel_supply",
       "refdes": "C28",
       "terminals": [
         {
@@ -629,6 +651,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "capacitor",
+      "path": "display/prevgl_cap",
       "refdes": "C29",
       "terminals": [
         {
@@ -650,6 +673,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd3p3_1",
       "refdes": "C3",
       "terminals": [
         {
@@ -671,6 +695,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd3p3_2",
       "refdes": "C4",
       "terminals": [
         {
@@ -692,6 +717,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd3p3_3",
       "refdes": "C5",
       "terminals": [
         {
@@ -713,6 +739,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "capacitor",
+      "path": "mcu/vdd3p3_4",
       "refdes": "C6",
       "terminals": [
         {
@@ -734,6 +761,7 @@
       "authored": false,
       "for_demand": "antenna",
       "kind": "capacitor",
+      "path": "antenna/match_antenna",
       "refdes": "C7",
       "terminals": [
         {
@@ -755,6 +783,7 @@
       "authored": false,
       "for_demand": "antenna",
       "kind": "capacitor",
+      "path": "antenna/match_chip",
       "refdes": "C9",
       "terminals": [
         {
@@ -776,6 +805,7 @@
       "authored": true,
       "kind": "diode",
       "l1_role": "pmu",
+      "path": "pmu/vbus_diode",
       "refdes": "D1",
       "terminals": [
         {
@@ -797,6 +827,7 @@
       "authored": false,
       "for_demand": "motor",
       "kind": "diode",
+      "path": "motor/flyback",
       "refdes": "D2",
       "terminals": [
         {
@@ -818,6 +849,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "diode",
+      "path": "display/prevgl_diode",
       "refdes": "D3",
       "terminals": [
         {
@@ -839,6 +871,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "diode",
+      "path": "display/clamp_diode",
       "refdes": "D4",
       "terminals": [
         {
@@ -860,6 +893,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "diode",
+      "path": "display/prevgh_diode",
       "refdes": "D5",
       "terminals": [
         {
@@ -881,6 +915,7 @@
       "authored": true,
       "kind": "connector",
       "l1_role": "battery",
+      "path": "battery",
       "refdes": "J1",
       "terminals": [
         {
@@ -914,6 +949,7 @@
       "authored": true,
       "kind": "connector",
       "l1_role": "usb",
+      "path": "usb",
       "refdes": "J2",
       "terminals": [
         {
@@ -959,6 +995,7 @@
       "authored": true,
       "kind": "connector",
       "l1_role": "display",
+      "path": "display",
       "refdes": "J3",
       "terminals": [
         {
@@ -1112,6 +1149,7 @@
       "authored": false,
       "for_demand": "antenna",
       "kind": "inductor",
+      "path": "antenna/match_series",
       "refdes": "L1",
       "terminals": [
         {
@@ -1133,6 +1171,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "inductor",
+      "path": "display/boost_inductor",
       "refdes": "L2",
       "terminals": [
         {
@@ -1154,6 +1193,7 @@
       "authored": true,
       "kind": "motor",
       "l1_role": "motor",
+      "path": "motor",
       "refdes": "M1",
       "terminals": [
         {
@@ -1175,6 +1215,7 @@
       "authored": true,
       "kind": "mosfet",
       "l1_role": "pmu",
+      "path": "pmu/path_fet",
       "refdes": "Q1",
       "terminals": [
         {
@@ -1202,6 +1243,7 @@
       "authored": false,
       "for_demand": "motor",
       "kind": "transistor",
+      "path": "motor/switch",
       "refdes": "Q2",
       "terminals": [
         {
@@ -1229,6 +1271,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "mosfet",
+      "path": "display/boost_fet",
       "refdes": "Q3",
       "terminals": [
         {
@@ -1256,6 +1299,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "resistor",
+      "path": "mcu/en_pullup",
       "refdes": "R1",
       "terminals": [
         {
@@ -1277,6 +1321,7 @@
       "authored": false,
       "for_demand": "btns",
       "kind": "resistor",
+      "path": "btns/btn3_pullup",
       "refdes": "R10",
       "terminals": [
         {
@@ -1298,6 +1343,7 @@
       "authored": false,
       "for_demand": "btns",
       "kind": "resistor",
+      "path": "btns/btn4_pullup",
       "refdes": "R11",
       "terminals": [
         {
@@ -1319,6 +1365,7 @@
       "authored": false,
       "for_demand": "x40",
       "kind": "resistor",
+      "path": "x40/damping",
       "refdes": "R12",
       "terminals": [
         {
@@ -1340,6 +1387,7 @@
       "authored": false,
       "for_demand": "motor",
       "kind": "resistor",
+      "path": "motor/base",
       "refdes": "R13",
       "terminals": [
         {
@@ -1361,6 +1409,7 @@
       "authored": false,
       "for_demand": "usb",
       "kind": "resistor",
+      "path": "usb/detect_top",
       "refdes": "R14",
       "terminals": [
         {
@@ -1382,6 +1431,7 @@
       "authored": false,
       "for_demand": "usb",
       "kind": "resistor",
+      "path": "usb/detect_low",
       "refdes": "R15",
       "terminals": [
         {
@@ -1403,6 +1453,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "resistor",
+      "path": "display/gate_bleed",
       "refdes": "R16",
       "terminals": [
         {
@@ -1424,6 +1475,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "resistor",
+      "path": "display/current_sense",
       "refdes": "R17",
       "terminals": [
         {
@@ -1445,6 +1497,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "resistor",
+      "path": "mcu/sda_pullup",
       "refdes": "R18",
       "terminals": [
         {
@@ -1466,6 +1519,7 @@
       "authored": false,
       "for_demand": "display",
       "kind": "resistor",
+      "path": "display/res_pullup",
       "refdes": "R19",
       "terminals": [
         {
@@ -1487,6 +1541,7 @@
       "authored": false,
       "for_demand": "usb",
       "kind": "resistor",
+      "path": "usb/vbus_bleed",
       "refdes": "R2",
       "terminals": [
         {
@@ -1508,6 +1563,7 @@
       "authored": false,
       "for_demand": "mcu",
       "kind": "resistor",
+      "path": "mcu/scl_pullup",
       "refdes": "R20",
       "terminals": [
         {
@@ -1529,6 +1585,7 @@
       "authored": false,
       "for_demand": "charger",
       "kind": "resistor",
+      "path": "charger/prog",
       "refdes": "R3",
       "terminals": [
         {
@@ -1550,6 +1607,7 @@
       "authored": false,
       "for_demand": "btns",
       "kind": "resistor",
+      "path": "btns/btn1_pullup",
       "refdes": "R4",
       "terminals": [
         {
@@ -1571,6 +1629,7 @@
       "authored": false,
       "for_demand": "charger",
       "kind": "resistor",
+      "path": "charger/stat_top",
       "refdes": "R5",
       "terminals": [
         {
@@ -1592,6 +1651,7 @@
       "authored": false,
       "for_demand": "charger",
       "kind": "resistor",
+      "path": "charger/stat_series",
       "refdes": "R6",
       "terminals": [
         {
@@ -1613,6 +1673,7 @@
       "authored": false,
       "for_demand": "btns",
       "kind": "resistor",
+      "path": "btns/btn2_pullup",
       "refdes": "R7",
       "terminals": [
         {
@@ -1634,6 +1695,7 @@
       "authored": false,
       "for_demand": "vsense",
       "kind": "resistor",
+      "path": "vsense/top",
       "refdes": "R8",
       "terminals": [
         {
@@ -1655,6 +1717,7 @@
       "authored": false,
       "for_demand": "vsense",
       "kind": "resistor",
+      "path": "vsense/low",
       "refdes": "R9",
       "terminals": [
         {
@@ -1676,6 +1739,7 @@
       "authored": true,
       "kind": "switch",
       "l1_role": "btns",
+      "path": "btns/btn2",
       "refdes": "SW1",
       "terminals": [
         {
@@ -1697,6 +1761,7 @@
       "authored": true,
       "kind": "switch",
       "l1_role": "btns",
+      "path": "btns/btn1",
       "refdes": "SW2",
       "terminals": [
         {
@@ -1718,6 +1783,7 @@
       "authored": true,
       "kind": "switch",
       "l1_role": "btns",
+      "path": "btns/btn3",
       "refdes": "SW3",
       "terminals": [
         {
@@ -1739,6 +1805,7 @@
       "authored": true,
       "kind": "switch",
       "l1_role": "btns",
+      "path": "btns/btn4",
       "refdes": "SW4",
       "terminals": [
         {
@@ -1760,6 +1827,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/tx",
       "refdes": "TP1",
       "terminals": [
         {
@@ -1775,6 +1843,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/rx",
       "refdes": "TP2",
       "terminals": [
         {
@@ -1790,6 +1859,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "btns",
+      "path": "btns/tap_boot",
       "refdes": "TP3",
       "terminals": [
         {
@@ -1805,6 +1875,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/v33",
       "refdes": "TP4",
       "terminals": [
         {
@@ -1820,6 +1891,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/gnd",
       "refdes": "TP5",
       "terminals": [
         {
@@ -1835,6 +1907,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/scl",
       "refdes": "TP6",
       "terminals": [
         {
@@ -1850,6 +1923,7 @@
       "authored": true,
       "kind": "test_point",
       "l1_role": "debug",
+      "path": "debug/sda",
       "refdes": "TP7",
       "terminals": [
         {
@@ -1865,6 +1939,7 @@
       "authored": true,
       "kind": "supervisor",
       "l1_role": "btns",
+      "path": "btns/supervisor",
       "refdes": "U1",
       "terminals": [
         {
@@ -1910,6 +1985,7 @@
       "authored": true,
       "kind": "ldo",
       "l1_role": "pmu",
+      "path": "pmu/ldo",
       "refdes": "U2",
       "terminals": [
         {
@@ -1949,6 +2025,7 @@
       "authored": true,
       "kind": "charger",
       "l1_role": "charger",
+      "path": "charger",
       "refdes": "U3",
       "terminals": [
         {
@@ -1988,6 +2065,7 @@
       "authored": true,
       "kind": "mcu",
       "l1_role": "mcu",
+      "path": "mcu",
       "refdes": "U4",
       "terminals": [
         {
@@ -2339,6 +2417,7 @@
       "authored": true,
       "kind": "usb_protection",
       "l1_role": "usb",
+      "path": "usb/esd",
       "refdes": "U5",
       "terminals": [
         {
@@ -2384,6 +2463,7 @@
       "authored": true,
       "kind": "sensor",
       "l1_role": "accel",
+      "path": "accel",
       "refdes": "U6",
       "terminals": [
         {
@@ -2465,6 +2545,7 @@
       "authored": true,
       "kind": "crystal",
       "l1_role": "x32",
+      "path": "x32",
       "refdes": "Y1",
       "terminals": [
         {
@@ -2486,6 +2567,7 @@
       "authored": true,
       "kind": "crystal",
       "l1_role": "x40",
+      "path": "x40",
       "refdes": "Y2",
       "terminals": [
         {
@@ -2517,6 +2599,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:400dead1d4960784886698f0a3b3d166f3cd7338df99af60b2b484e613b43360",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {

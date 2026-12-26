@@ -1,0 +1,10 @@
+{
+  "design": "intent_05a_uart_allocation",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:5dcd58d90c6438d05d16c4feb6c2e54d088c35975a82f598735bd971604b19b3",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

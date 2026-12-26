@@ -10,6 +10,7 @@
   "components_only_in_b": [],
   "incumbents": "watchy_v1_draft",
   "minimal_disturbance_violations": [],
+  "release": "sha256:24e014b6f95de5c02170cb3791edb4198ffdd45f29a0eea5feb258a914ba72f4",
   "stamp_a": {
     "locks": {
       "external-interface": 0,

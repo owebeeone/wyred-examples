@@ -33,6 +33,7 @@
       "volts": 3.3
     }
   ],
+  "release": "sha256:c2c02b01f93de34dcb6c800c71faec9caecd67cc34e4afd74fd7037a38807409",
   "roles": [
     {
       "capabilities": [

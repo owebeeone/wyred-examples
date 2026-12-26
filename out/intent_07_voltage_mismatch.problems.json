@@ -1,0 +1,19 @@
+{
+  "design": "intent_07_voltage_mismatch",
+  "format": "wyred.problems/1",
+  "problems": [
+    {
+      "code": "VOLTAGE_MISMATCH",
+      "level": "error",
+      "message": "power demand 'dev.pwr' requires 5V but no in-scope rail is compatible (in scope: +3V3=3.3V)",
+      "rules": [
+        "dev.pwr"
+      ],
+      "source": {
+        "file": "corpus/intent_07_voltage_mismatch.py",
+        "line": 16
+      }
+    }
+  ],
+  "release": "sha256:f058fcb9148172418fd4e28c178fc0acd7e1a5d9f886b101f4c2b07808317e77"
+}

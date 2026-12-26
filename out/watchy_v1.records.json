@@ -164,11 +164,13 @@
       {
         "chosen_by": "solver",
         "part": "BMA423",
+        "path": "accel",
         "refdes": "U6"
       },
       {
         "chosen_by": "solver",
         "part": "10uF",
+        "path": "accel/bulk",
         "refdes": "C1"
       }
     ],
@@ -176,21 +178,25 @@
       {
         "chosen_by": "solver",
         "part": "Antenna_Chip",
+        "path": "antenna",
         "refdes": "AE1"
       },
       {
         "chosen_by": "solver",
         "part": "TBD",
+        "path": "antenna/match_series",
         "refdes": "L1"
       },
       {
         "chosen_by": "solver",
         "part": "TBD",
+        "path": "antenna/match_antenna",
         "refdes": "C7"
       },
       {
         "chosen_by": "solver",
         "part": "TBD",
+        "path": "antenna/match_chip",
         "refdes": "C9"
       }
     ],
@@ -198,6 +204,7 @@
       {
         "chosen_by": "solver",
         "part": "Battery",
+        "path": "battery",
         "refdes": "J1"
       }
     ],
@@ -205,51 +212,61 @@
       {
         "chosen_by": "solver",
         "part": "BTN2",
+        "path": "btns/btn2",
         "refdes": "SW1"
       },
       {
         "chosen_by": "solver",
         "part": "BTN1",
+        "path": "btns/btn1",
         "refdes": "SW2"
       },
       {
         "chosen_by": "solver",
         "part": "BTN3",
+        "path": "btns/btn3",
         "refdes": "SW3"
       },
       {
         "chosen_by": "solver",
         "part": "BTN4",
+        "path": "btns/btn4",
         "refdes": "SW4"
       },
       {
         "chosen_by": "solver",
         "part": "SR2HARU",
+        "path": "btns/supervisor",
         "refdes": "U1"
       },
       {
         "chosen_by": "solver",
         "part": "BOOT",
+        "path": "btns/tap_boot",
         "refdes": "TP3"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "btns/btn1_pullup",
         "refdes": "R4"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "btns/btn2_pullup",
         "refdes": "R7"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "btns/btn3_pullup",
         "refdes": "R10"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "btns/btn4_pullup",
         "refdes": "R11"
       }
     ],
@@ -257,21 +274,25 @@
       {
         "chosen_by": "solver",
         "part": "TP4054",
+        "path": "charger",
         "refdes": "U3"
       },
       {
         "chosen_by": "solver",
         "part": "10K",
+        "path": "charger/prog",
         "refdes": "R3"
       },
       {
         "chosen_by": "solver",
         "part": "51K",
+        "path": "charger/stat_top",
         "refdes": "R5"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "charger/stat_series",
         "refdes": "R6"
       }
     ],
@@ -279,31 +300,37 @@
       {
         "chosen_by": "solver",
         "part": "TX",
+        "path": "debug/tx",
         "refdes": "TP1"
       },
       {
         "chosen_by": "solver",
         "part": "RX",
+        "path": "debug/rx",
         "refdes": "TP2"
       },
       {
         "chosen_by": "solver",
         "part": "3V3",
+        "path": "debug/v33",
         "refdes": "TP4"
       },
       {
         "chosen_by": "solver",
         "part": "GND",
+        "path": "debug/gnd",
         "refdes": "TP5"
       },
       {
         "chosen_by": "solver",
         "part": "SCL",
+        "path": "debug/scl",
         "refdes": "TP6"
       },
       {
         "chosen_by": "solver",
         "part": "SDA",
+        "path": "debug/sda",
         "refdes": "TP7"
       }
     ],
@@ -311,96 +338,115 @@
       {
         "chosen_by": "solver",
         "part": "FPC24(0.5MM)",
+        "path": "display",
         "refdes": "J3"
       },
       {
         "chosen_by": "solver",
         "part": "AO3400A",
+        "path": "display/boost_fet",
         "refdes": "Q3"
       },
       {
         "chosen_by": "solver",
         "part": "47uH 0.5A",
+        "path": "display/boost_inductor",
         "refdes": "L2"
       },
       {
         "chosen_by": "solver",
         "part": "MBR0530",
+        "path": "display/prevgl_diode",
         "refdes": "D3"
       },
       {
         "chosen_by": "solver",
         "part": "MBR0530",
+        "path": "display/clamp_diode",
         "refdes": "D4"
       },
       {
         "chosen_by": "solver",
         "part": "MBR0530",
+        "path": "display/prevgh_diode",
         "refdes": "D5"
       },
       {
         "chosen_by": "solver",
         "part": "4.7uF/50V",
+        "path": "display/boost_in",
         "refdes": "C20"
       },
       {
         "chosen_by": "solver",
         "part": "4.7uF/50V",
+        "path": "display/flying_cap",
         "refdes": "C21"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/prevgh_cap",
         "refdes": "C22"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_5",
         "refdes": "C23"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_18",
         "refdes": "C24"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_20",
         "refdes": "C25"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_22",
         "refdes": "C26"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_24",
         "refdes": "C27"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/panel_supply",
         "refdes": "C28"
       },
       {
         "chosen_by": "solver",
         "part": "1uF/50V",
+        "path": "display/prevgl_cap",
         "refdes": "C29"
       },
       {
         "chosen_by": "solver",
         "part": "1M",
+        "path": "display/gate_bleed",
         "refdes": "R16"
       },
       {
         "chosen_by": "solver",
         "part": "2.2",
+        "path": "display/current_sense",
         "refdes": "R17"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "display/res_pullup",
         "refdes": "R19"
       }
     ],
@@ -408,61 +454,73 @@
       {
         "chosen_by": "solver",
         "part": "ESP32-S3",
+        "path": "mcu",
         "refdes": "U4"
       },
       {
         "chosen_by": "solver",
         "part": "10K",
+        "path": "mcu/en_pullup",
         "refdes": "R1"
       },
       {
         "chosen_by": "solver",
         "part": "1uF",
+        "path": "mcu/en_delay",
         "refdes": "C2"
       },
       {
         "chosen_by": "solver",
         "part": "1uF",
+        "path": "mcu/vdd3p3_1",
         "refdes": "C3"
       },
       {
         "chosen_by": "solver",
         "part": "1uF",
+        "path": "mcu/vdd3p3_2",
         "refdes": "C4"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "mcu/vdd3p3_3",
         "refdes": "C5"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "mcu/vdd3p3_4",
         "refdes": "C6"
       },
       {
         "chosen_by": "solver",
         "part": "10uF",
+        "path": "mcu/bulk",
         "refdes": "C10"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "mcu/vdd_spi_1",
         "refdes": "C13"
       },
       {
         "chosen_by": "solver",
         "part": "1uF",
+        "path": "mcu/vdd_spi_2",
         "refdes": "C15"
       },
       {
         "chosen_by": "solver",
         "part": "10K",
+        "path": "mcu/sda_pullup",
         "refdes": "R18"
       },
       {
         "chosen_by": "solver",
         "part": "10K",
+        "path": "mcu/scl_pullup",
         "refdes": "R20"
       }
     ],
@@ -470,26 +528,31 @@
       {
         "chosen_by": "solver",
         "part": "Vibration_Motor",
+        "path": "motor",
         "refdes": "M1"
       },
       {
         "chosen_by": "solver",
         "part": "S8050",
+        "path": "motor/switch",
         "refdes": "Q2"
       },
       {
         "chosen_by": "solver",
         "part": "1K",
+        "path": "motor/base",
         "refdes": "R13"
       },
       {
         "chosen_by": "solver",
         "part": "1N4001",
+        "path": "motor/flyback",
         "refdes": "D2"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "motor/snubber",
         "refdes": "C14"
       }
     ],
@@ -497,16 +560,19 @@
       {
         "chosen_by": "solver",
         "part": "CJ2301",
+        "path": "pmu/path_fet",
         "refdes": "Q1"
       },
       {
         "chosen_by": "solver",
         "part": "MBR0530",
+        "path": "pmu/vbus_diode",
         "refdes": "D1"
       },
       {
         "chosen_by": "solver",
         "part": "RT908033",
+        "path": "pmu/ldo",
         "refdes": "U2"
       }
     ],
@@ -514,31 +580,37 @@
       {
         "chosen_by": "solver",
         "part": "Micro USB",
+        "path": "usb",
         "refdes": "J2"
       },
       {
         "chosen_by": "solver",
         "part": "USBLC6-2P6",
+        "path": "usb/esd",
         "refdes": "U5"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "usb/vbus_decouple",
         "refdes": "C12"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "usb/vbus_bleed",
         "refdes": "R2"
       },
       {
         "chosen_by": "solver",
         "part": "51K",
+        "path": "usb/detect_top",
         "refdes": "R14"
       },
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "usb/detect_low",
         "refdes": "R15"
       }
     ],
@@ -546,16 +618,19 @@
       {
         "chosen_by": "solver",
         "part": "100K",
+        "path": "vsense/top",
         "refdes": "R8"
       },
       {
         "chosen_by": "solver",
         "part": "360K",
+        "path": "vsense/low",
         "refdes": "R9"
       },
       {
         "chosen_by": "solver",
         "part": "100nF",
+        "path": "vsense/filter",
         "refdes": "C11"
       }
     ],
@@ -563,16 +638,19 @@
       {
         "chosen_by": "solver",
         "part": "32.768KHz",
+        "path": "x32",
         "refdes": "Y1"
       },
       {
         "chosen_by": "solver",
         "part": "18pF",
+        "path": "x32/load_p",
         "refdes": "C17"
       },
       {
         "chosen_by": "solver",
         "part": "18pF",
+        "path": "x32/load_n",
         "refdes": "C18"
       }
     ],
@@ -580,21 +658,25 @@
       {
         "chosen_by": "solver",
         "part": "40MHz",
+        "path": "x40",
         "refdes": "Y2"
       },
       {
         "chosen_by": "solver",
         "part": "22pF",
+        "path": "x40/load_p",
         "refdes": "C16"
       },
       {
         "chosen_by": "solver",
         "part": "22pF",
+        "path": "x40/load_n",
         "refdes": "C19"
       },
       {
         "chosen_by": "solver",
         "part": "TBD",
+        "path": "x40/damping",
         "refdes": "R12"
       }
     ]
@@ -866,6 +948,7 @@
       36
     ]
   },
+  "release": "sha256:9cf641c55bad5bf1f3dc0823036343f7d7e51f865f7a557f9386feb319c59824",
   "resolutions": {
     "accel.i2c": "bus:I2C0",
     "accel.pwr": "rail:+3V3",

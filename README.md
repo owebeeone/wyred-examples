@@ -38,6 +38,21 @@ artifacts via `$WYRED_OUT_DIR` else `./out`. Both are also runnable
 standalone (`python3 watchy_agreement.py`, `python3 mppt_agreement.py`)
 after a `run_gate.py` (or any `wyred.emit`) has populated `out/`.
 
+## The Easyduino boards (`easyduino_corpus/`)
+
+The Easyduino RP2040 board in wyred, and the same board with an ESP32-S3
+module in place of the RP2040. The board file (`easyduino_rp2040.py`) never
+names a chip's pin; each core brings its own parts. It is a separate corpus, so
+the main corpus's counts and goldens do not change.
+
+`easyduino_agreement.py` emits it into a temporary tree, runs the harness gate
+and the audit on that tree, holds the RP2040 design to the real board (224
+shared pins, 0 differences, the 4 mounting holes absent), and checks that four
+broken copies are rejected. `run_gate.py` runs it with the other
+board-agreement probes. It also runs by itself, with nothing emitted first.
+
+Results and language gaps: `easyduino-encoding-notes.md`.
+
 ## Deferred
 
 Not yet migrated from the ga019 tree:

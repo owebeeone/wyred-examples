@@ -1,0 +1,10 @@
+{
+  "design": "intent_02_power_tree",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:70c005ec704165efbd239773637590e71b05c18d438373d22c8fd908da287ff8",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "design": "intent_08_three_phase_bridge",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:0eb1ef78303f8558f384c97b646c78404dd51b5a6903e83d4bcedcd13e4bebd3",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

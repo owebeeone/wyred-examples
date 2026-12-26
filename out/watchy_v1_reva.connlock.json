@@ -5,6 +5,7 @@
     "external-interface"
   ],
   "ok": true,
+  "release": "sha256:12844981fbef059a6b36506a336ba7fb96c049f62931539ebf01893c0b5b9d9d",
   "rows": 34,
   "tamper_net_codes": [
     "CONNECTOR_LOCK_VIOLATION"

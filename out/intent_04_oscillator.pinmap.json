@@ -6,6 +6,7 @@
       "authored": false,
       "for_demand": "mcu.pwr",
       "kind": "capacitor",
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -27,6 +28,7 @@
       "authored": false,
       "for_demand": "xtal",
       "kind": "capacitor",
+      "path": "xtal/load_cap/p1",
       "refdes": "C2",
       "terminals": [
         {
@@ -48,6 +50,7 @@
       "authored": false,
       "for_demand": "xtal",
       "kind": "capacitor",
+      "path": "xtal/load_cap/p2",
       "refdes": "C3",
       "terminals": [
         {
@@ -69,6 +72,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "supply",
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -90,6 +94,7 @@
       "authored": true,
       "kind": "mcu",
       "l1_role": "mcu",
+      "path": "mcu",
       "refdes": "U1",
       "terminals": [
         {
@@ -123,6 +128,7 @@
       "authored": true,
       "kind": "crystal",
       "l1_role": "xtal",
+      "path": "xtal",
       "refdes": "Y1",
       "terminals": [
         {
@@ -142,6 +148,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:bb387b92ea4970cb241bffa0f47f14077ae64a0472c24e27bb3548979e687b13",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {},

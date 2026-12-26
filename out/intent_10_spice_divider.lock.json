@@ -1,0 +1,10 @@
+{
+  "design": "intent_10_spice_divider",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:0883a33cb01c27fa3a89dd6c5a9d2fbaa366099364733a223143fdcc308b290b",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

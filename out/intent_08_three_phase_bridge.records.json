@@ -77,11 +77,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge1/hs",
         "refdes": "Q1"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge1/hs/driver",
         "refdes": "U2"
       }
     ],
@@ -89,11 +91,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge1/ls",
         "refdes": "Q2"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge1/ls/driver",
         "refdes": "U3"
       }
     ],
@@ -101,11 +105,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge2/hs",
         "refdes": "Q3"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge2/hs/driver",
         "refdes": "U4"
       }
     ],
@@ -113,11 +119,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge2/ls",
         "refdes": "Q4"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge2/ls/driver",
         "refdes": "U5"
       }
     ],
@@ -125,11 +133,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge3/hs",
         "refdes": "Q5"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge3/hs/driver",
         "refdes": "U6"
       }
     ],
@@ -137,11 +147,13 @@
       {
         "chosen_by": "solver",
         "part": "NFET-100V",
+        "path": "drive/bridge3/ls",
         "refdes": "Q6"
       },
       {
         "chosen_by": "solver",
         "part": "GDRV-BUF",
+        "path": "drive/bridge3/ls/driver",
         "refdes": "U7"
       }
     ],
@@ -149,6 +161,7 @@
       {
         "chosen_by": "solver",
         "part": "SRC-48V",
+        "path": "drive/bus_src",
         "refdes": "PS2"
       }
     ],
@@ -156,6 +169,7 @@
       {
         "chosen_by": "solver",
         "part": "SRC-12V",
+        "path": "drive/drv_src",
         "refdes": "PS3"
       }
     ],
@@ -163,6 +177,7 @@
       {
         "chosen_by": "solver",
         "part": "MCU-PWM6",
+        "path": "mcu",
         "refdes": "U1"
       }
     ],
@@ -170,6 +185,7 @@
       {
         "chosen_by": "solver",
         "part": "SRC-3.3V",
+        "path": "supply",
         "refdes": "PS1"
       }
     ]
@@ -178,6 +194,7 @@
   "escalations": [],
   "path": "records",
   "pool_spares": {},
+  "release": "sha256:0eb1ef78303f8558f384c97b646c78404dd51b5a6903e83d4bcedcd13e4bebd3",
   "resolutions": {
     "drive.bridge1.hs.gate_pwr": "rail:+12V",
     "drive.bridge1.ls.gate_pwr": "rail:+12V",

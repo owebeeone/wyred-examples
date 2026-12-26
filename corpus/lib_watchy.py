@@ -39,30 +39,31 @@ from wyred.parts import (PartProto, Realization, register_builder, term)
 # small proto helpers (values are the REAL board's BOM values)
 # ---------------------------------------------------------------------------
 
-def _passive(refdes: str, value: str, kind: str, derived: str,
+def _passive(name: str, refdes: str, value: str, kind: str, derived: str,
              prefix: str, terminals=None) -> PartProto:
     return PartProto(
-        value=value, kind=kind, prefix=prefix, refdes=refdes, generated=True,
+        value=value, kind=kind, prefix=prefix, refdes=refdes,
+        name=name, generated=True,
         derived=derived,
         terminals=terminals or [term("1", "passive"), term("2", "passive")])
 
 
-def _res(refdes: str, value: str, derived: str, **kw) -> PartProto:
-    p = _passive(refdes, value, "resistor", derived, "R")
+def _res(name: str, refdes: str, value: str, derived: str, **kw) -> PartProto:
+    p = _passive(name, refdes, value, "resistor", derived, "R")
     for k, v in kw.items():
         setattr(p, k, v)
     return p
 
 
-def _cap(refdes: str, value: str, derived: str, **kw) -> PartProto:
-    p = _passive(refdes, value, "capacitor", derived, "C")
+def _cap(name: str, refdes: str, value: str, derived: str, **kw) -> PartProto:
+    p = _passive(name, refdes, value, "capacitor", derived, "C")
     for k, v in kw.items():
         setattr(p, k, v)
     return p
 
 
-def _diode(refdes: str, value: str, derived: str, **kw) -> PartProto:
-    p = _passive(refdes, value, "diode", derived, "D",
+def _diode(name: str, refdes: str, value: str, derived: str, **kw) -> PartProto:
+    p = _passive(name, refdes, value, "diode", derived, "D",
                  terminals=[term("1", "passive", "K"),
                             term("2", "passive", "A")])
     for k, v in kw.items():
@@ -161,27 +162,27 @@ def _build_esp32s3(role, pools) -> Realization:
     app = "ESP32-S3 application circuit"
     parts = [
         u4,                                                    # 0
-        _res("R1", "10K", "%s: CHIP_PU pull-up" % app,
+        _res("en_pullup", "R1", "10K", "%s: CHIP_PU pull-up" % app,
              power_pins=[("2", vdd)]),                         # 1
-        _cap("C2", "1uF", "%s: CHIP_PU reset delay" % app,
+        _cap("en_delay", "C2", "1uF", "%s: CHIP_PU reset delay" % app,
              ground_pins=["2"]),                               # 2
-        _cap("C3", "1uF", "%s: VDD3P3 decoupling" % app,
+        _cap("vdd3p3_1", "C3", "1uF", "%s: VDD3P3 decoupling" % app,
              power_pins=[("1", vdd)], ground_pins=["2"]),      # 3
-        _cap("C4", "1uF", "%s: VDD3P3 decoupling" % app,
+        _cap("vdd3p3_2", "C4", "1uF", "%s: VDD3P3 decoupling" % app,
              power_pins=[("1", vdd)], ground_pins=["2"]),      # 4
-        _cap("C5", "100nF", "%s: VDD3P3 decoupling" % app,
+        _cap("vdd3p3_3", "C5", "100nF", "%s: VDD3P3 decoupling" % app,
              power_pins=[("1", vdd)], ground_pins=["2"]),      # 5
-        _cap("C6", "100nF", "%s: VDD3P3 decoupling" % app,
+        _cap("vdd3p3_4", "C6", "100nF", "%s: VDD3P3 decoupling" % app,
              power_pins=[("1", vdd)], ground_pins=["2"]),      # 6
-        _cap("C10", "10uF", "%s: 3V3 bulk" % app,
+        _cap("bulk", "C10", "10uF", "%s: 3V3 bulk" % app,
              power_pins=[("1", vdd)], ground_pins=["2"]),      # 7
-        _cap("C13", "100nF", "%s: VDD_SPI decoupling" % app,
+        _cap("vdd_spi_1", "C13", "100nF", "%s: VDD_SPI decoupling" % app,
              ground_pins=["2"]),                               # 8
-        _cap("C15", "1uF", "%s: VDD_SPI decoupling" % app,
+        _cap("vdd_spi_2", "C15", "1uF", "%s: VDD_SPI decoupling" % app,
              ground_pins=["2"]),                               # 9
-        _res("R18", "10K", "I2C bus pull-up (SDA), 3V3 logic",
+        _res("sda_pullup", "R18", "10K", "I2C bus pull-up (SDA), 3V3 logic",
              power_pins=[("2", vdd)]),                         # 10
-        _res("R20", "10K", "I2C bus pull-up (SCL), 3V3 logic",
+        _res("scl_pullup", "R20", "10K", "I2C bus pull-up (SCL), 3V3 logic",
              power_pins=[("2", vdd)]),                         # 11
     ]
     edges = [
@@ -209,11 +210,12 @@ def _build_xtal40(role, pools) -> Realization:
         ground_pins=["2", "4"])
     parts = [
         y2,                                                     # 0
-        _cap("C16", "22pF", "40MHz crystal load cap (board value)",
+        _cap("load_p", "C16", "22pF", "40MHz crystal load cap (board value)",
              ground_pins=["2"]),                                # 1
-        _cap("C19", "22pF", "40MHz crystal load cap (board value)",
+        _cap("load_n", "C19", "22pF", "40MHz crystal load cap (board value)",
              ground_pins=["2"]),                                # 2
-        _res("R12", "TBD", "XTAL_P series damping (board: value TBD)"),  # 3
+        _res("damping", "R12",
+             "TBD", "XTAL_P series damping (board: value TBD)"),  # 3
     ]
     return Realization(
         parts=parts,
@@ -231,9 +233,11 @@ def _build_xtal32(role, pools) -> Realization:
                         iface_member="provide")])
     parts = [
         y1,                                                     # 0
-        _cap("C17", "18pF", "32.768kHz crystal load cap (board value)",
+        _cap("load_p", "C17",
+             "18pF", "32.768kHz crystal load cap (board value)",
              ground_pins=["2"]),                                # 1
-        _cap("C18", "18pF", "32.768kHz crystal load cap (board value)",
+        _cap("load_n", "C18",
+             "18pF", "32.768kHz crystal load cap (board value)",
              ground_pins=["2"]),                                # 2
     ]
     return Realization(
@@ -275,7 +279,7 @@ def _build_bma423(role, pools) -> Realization:
         i2c_pins={"sda": "2", "scl": "12"})
     parts = [
         u6,                                                     # 0
-        _cap("C1", "10uF", "BMA423 supply bulk (board value)",
+        _cap("bulk", "C1", "10uF", "BMA423 supply bulk (board value)",
              power_pins=[("1", vdd)], ground_pins=["2"]),       # 1
     ]
     return Realization(
@@ -288,9 +292,9 @@ def _build_bma423(role, pools) -> Realization:
 # button bank (SW1-SW4) + SR2HARU reset supervisor (U1)
 # ---------------------------------------------------------------------------
 
-def _sw(refdes: str, value: str) -> PartProto:
+def _sw(name: str, refdes: str, value: str) -> PartProto:
     return PartProto(
-        value=value, kind="switch", prefix="SW", refdes=refdes,
+        value=value, kind="switch", prefix="SW", refdes=refdes, name=name,
         terminals=[term("1", "signal", "A", iface="gpio",
                         iface_member="require"),
                    term("2", "ground", "B")],
@@ -301,6 +305,7 @@ def _build_buttons(role, pools) -> Realization:
     vdd = _vdd(role)
     u1 = PartProto(
         value="SR2HARU", kind="supervisor", prefix="U", refdes="U1",
+        name="supervisor",
         terminals=[term("1", "ground", "VSS"),
                    term("2", "signal", "~SR1"),
                    term("3", "signal", "~RST", iface="esp_en",
@@ -311,19 +316,24 @@ def _build_buttons(role, pools) -> Realization:
         power_pins=[("6", vdd)], ground_pins=["1"])
     tp3 = PartProto(
         value="BOOT", kind="test_point", prefix="TP", refdes="TP3",
+        name="tap_boot",
         terminals=[term("1", "passive", "BOOT")])
     pull = "button pull-up to 3V3 (board value)"
     parts = [
-        _sw("SW1", "BTN2"),                                     # 0
-        _sw("SW2", "BTN1"),                                     # 1
-        _sw("SW3", "BTN3"),                                     # 2
-        _sw("SW4", "BTN4"),                                     # 3
+        _sw("btn2", "SW1", "BTN2"),                                     # 0
+        _sw("btn1", "SW2", "BTN1"),                                     # 1
+        _sw("btn3", "SW3", "BTN3"),                                     # 2
+        _sw("btn4", "SW4", "BTN4"),                                     # 3
         u1,                                                     # 4
         tp3,                                                    # 5
-        _res("R4", "100K", pull, power_pins=[("2", vdd)]),      # 6
-        _res("R7", "100K", pull, power_pins=[("2", vdd)]),      # 7
-        _res("R10", "100K", pull, power_pins=[("2", vdd)]),     # 8
-        _res("R11", "100K", pull, power_pins=[("2", vdd)]),     # 9
+        _res("btn1_pullup", "R4",
+             "100K", pull, power_pins=[("2", vdd)]),  # 6
+        _res("btn2_pullup", "R7",
+             "100K", pull, power_pins=[("2", vdd)]),  # 7
+        _res("btn3_pullup", "R10",
+             "100K", pull, power_pins=[("2", vdd)]),  # 8
+        _res("btn4_pullup", "R11",
+             "100K", pull, power_pins=[("2", vdd)]),  # 9
     ]
     edges = [
         ("BTN1", [(1, "1"), (6, "1")]),
@@ -384,41 +394,46 @@ def _build_epaper(role, pools) -> Realization:
     parts = [
         j3,                                                             # 0
         PartProto(value="AO3400A", kind="mosfet", prefix="Q",
-                  refdes="Q3", generated=True,
+                  refdes="Q3", name="boost_fet", generated=True,
                   derived="%s: switch FET" % boost,
                   terminals=[term("1", "signal", "G"),
                              term("2", "passive", "S"),
                              term("3", "passive", "D")]),               # 1
-        _passive("L2", "47uH 0.5A", "inductor", "%s: boost inductor"
+        _passive("boost_inductor", "L2",
+                 "47uH 0.5A", "inductor", "%s: boost inductor"
                  % boost, "L"),                                         # 2
-        _diode("D3", "MBR0530", "%s: PREVGL rectifier" % boost),        # 3
-        _diode("D4", "MBR0530", "%s: negative-rail clamp" % boost,
+        _diode("prevgl_diode", "D3",
+               "MBR0530", "%s: PREVGL rectifier" % boost),  # 3
+        _diode("clamp_diode", "D4",
+               "MBR0530", "%s: negative-rail clamp" % boost,
                ground_pins=["1"]),                                      # 4
-        _diode("D5", "MBR0530", "%s: PREVGH rectifier" % boost),        # 5
-        _cap("C20", "4.7uF/50V", "%s: input bulk" % boost,
+        _diode("prevgh_diode", "D5",
+               "MBR0530", "%s: PREVGH rectifier" % boost),  # 5
+        _cap("boost_in", "C20", "4.7uF/50V", "%s: input bulk" % boost,
              power_pins=[("1", vdd)], ground_pins=["2"]),               # 6
-        _cap("C21", "4.7uF/50V", "%s: flying cap" % boost),             # 7
-        _cap("C22", "1uF/50V", "%s: PREVGH reservoir" % boost,
+        _cap("flying_cap", "C21",
+             "4.7uF/50V", "%s: flying cap" % boost),  # 7
+        _cap("prevgh_cap", "C22", "1uF/50V", "%s: PREVGH reservoir" % boost,
              ground_pins=["2"]),                                        # 8
-        _cap("C23", "1uF/50V", "panel VCOM/driver cap (pin 5)",
+        _cap("panel_5", "C23", "1uF/50V", "panel VCOM/driver cap (pin 5)",
              ground_pins=["2"]),                                        # 9
-        _cap("C24", "1uF/50V", "panel driver cap (pin 18)",
+        _cap("panel_18", "C24", "1uF/50V", "panel driver cap (pin 18)",
              ground_pins=["2"]),                                        # 10
-        _cap("C25", "1uF/50V", "panel driver cap (pin 20)",
+        _cap("panel_20", "C25", "1uF/50V", "panel driver cap (pin 20)",
              ground_pins=["2"]),                                        # 11
-        _cap("C26", "1uF/50V", "panel driver cap (pin 22)",
+        _cap("panel_22", "C26", "1uF/50V", "panel driver cap (pin 22)",
              ground_pins=["2"]),                                        # 12
-        _cap("C27", "1uF/50V", "panel driver cap (pin 24)",
+        _cap("panel_24", "C27", "1uF/50V", "panel driver cap (pin 24)",
              ground_pins=["2"]),                                        # 13
-        _cap("C28", "1uF/50V", "panel supply decoupling",
+        _cap("panel_supply", "C28", "1uF/50V", "panel supply decoupling",
              power_pins=[("1", vdd)], ground_pins=["2"]),               # 14
-        _cap("C29", "1uF/50V", "%s: PREVGL reservoir" % boost,
+        _cap("prevgl_cap", "C29", "1uF/50V", "%s: PREVGL reservoir" % boost,
              ground_pins=["1"]),                                        # 15
-        _res("R16", "1M", "%s: GDR bleed" % boost,
+        _res("gate_bleed", "R16", "1M", "%s: GDR bleed" % boost,
              ground_pins=["2"]),                                        # 16
-        _res("R17", "2.2", "%s: RESE current sense" % boost,
+        _res("current_sense", "R17", "2.2", "%s: RESE current sense" % boost,
              ground_pins=["1"]),                                        # 17
-        _res("R19", "100K", "panel RES# pull-up (board value)",
+        _res("res_pullup", "R19", "100K", "panel RES# pull-up (board value)",
              power_pins=[("1", vdd)]),                                  # 18
     ]
     edges = [
@@ -462,19 +477,19 @@ def _build_motor(role, pools) -> Realization:
     parts = [
         m1,                                                     # 0
         PartProto(value="S8050", kind="transistor", prefix="Q",
-                  refdes="Q2", generated=True,
+                  refdes="Q2", name="switch", generated=True,
                   derived="%s: switch" % drv,
                   terminals=[term("1", "signal", "B"),
                              term("2", "ground", "E"),
                              term("3", "passive", "C")],
                   ground_pins=["2"]),                           # 1
-        _res("R13", "1K", "%s: base resistor" % drv,
+        _res("base", "R13", "1K", "%s: base resistor" % drv,
              terminals=[term("1", "passive"),
                         term("2", "signal", "VIB_PWM", iface="gpio",
                              iface_member="require")]),         # 2
-        _diode("D2", "1N4001", "%s: flyback clamp" % drv,
+        _diode("flyback", "D2", "1N4001", "%s: flyback clamp" % drv,
                power_pins=[("1", vdd)]),                        # 3
-        _cap("C14", "100nF", "%s: motor snubber" % drv,
+        _cap("snubber", "C14", "100nF", "%s: motor snubber" % drv,
              power_pins=[("1", vdd)]),                          # 4
     ]
     edges = [
@@ -504,6 +519,7 @@ def _build_usb(role, pools) -> Realization:
         ground_pins=["5"])
     u5 = PartProto(
         value="USBLC6-2P6", kind="usb_protection", prefix="U", refdes="U5",
+        name="esd",
         terminals=[term("1", "signal", "I/O1", iface="usb",
                         iface_member="require"),
                    term("2", "ground", "GND"),
@@ -517,12 +533,14 @@ def _build_usb(role, pools) -> Realization:
     parts = [
         j2,                                                     # 0
         u5,                                                     # 1
-        _cap("C12", "100nF", "VBUS decoupling (board value)",
+        _cap("vbus_decouple", "C12", "100nF", "VBUS decoupling (board value)",
              power_pins=[("1", vin)], ground_pins=["2"]),       # 2
-        _res("R2", "100K", "VBUS bleed (board value)",
+        _res("vbus_bleed", "R2", "100K", "VBUS bleed (board value)",
              power_pins=[("1", vin)], ground_pins=["2"]),       # 3
-        _res("R14", "51K", det, power_pins=[("1", vin)]),       # 4
-        _res("R15", "100K", det, ground_pins=["2"]),            # 5
+        _res("detect_top", "R14",
+             "51K", det, power_pins=[("1", vin)]),  # 4
+        _res("detect_low", "R15",
+             "100K", det, ground_pins=["2"]),  # 5
     ]
     edges = [
         ("DN", [(0, "2"), (1, "4")]),
@@ -560,11 +578,12 @@ def _build_charger(role, pools) -> Realization:
     app = "TP4054 application circuit"
     parts = [
         u3,                                                     # 0
-        _res("R3", "10K", "%s: PROG charge-current set" % app,
+        _res("prog", "R3", "10K", "%s: PROG charge-current set" % app,
              ground_pins=["1"]),                                # 1
-        _res("R5", "51K", "%s: STAT level divider (to VBUS)" % app,
+        _res("stat_top", "R5", "51K", "%s: STAT level divider (to VBUS)" % app,
              power_pins=[("1", vin)]),                          # 2
-        _res("R6", "100K", "%s: STAT level divider (series)" % app,
+        _res("stat_series", "R6",
+             "100K", "%s: STAT level divider (series)" % app,
              terminals=[term("1", "signal", "STAT", iface="gpio",
                              iface_member="require"),
                         term("2", "passive")]),                 # 3
@@ -606,17 +625,19 @@ def _build_pmu(role, pools) -> Realization:
             vout = float(c["volts"])
     q1 = PartProto(
         value="CJ2301", kind="mosfet", prefix="Q", refdes="Q1",
+        name="path_fet",
         terminals=[term("1", "signal", "G"),
                    term("2", "passive", "S"),
                    term("3", "power_in", "D", req_v=vbat)],
         power_pins=[("1", vin), ("3", vbat)])
     d1 = PartProto(
         value="MBR0530", kind="diode", prefix="D", refdes="D1",
+        name="vbus_diode",
         terminals=[term("1", "passive", "K"),
                    term("2", "power_in", "A", req_v=vin)],
         power_pins=[("2", vin)])
     u2 = PartProto(
-        value="RT908033", kind="ldo", prefix="U", refdes="U2",
+        value="RT908033", kind="ldo", prefix="U", refdes="U2", name="ldo",
         terminals=[term("1", "power_in", "VIN"),
                    term("2", "ground", "GND"),
                    term("3", "signal", "EN"),
@@ -637,13 +658,13 @@ def _build_vsense(role, pools) -> Realization:
     vbat = _vdd(role, default=3.7)
     div = "battery ADC sense divider 100K/360K + filter (board values)"
     parts = [
-        _res("R8", "100K", div, power_pins=[("1", vbat)]),      # 0
-        _res("R9", "360K", div,
+        _res("top", "R8", "100K", div, power_pins=[("1", vbat)]),      # 0
+        _res("low", "R9", "360K", div,
              terminals=[term("1", "signal", "ADC", iface="gpio",
                              iface_member="require"),
                         term("2", "ground")],
              ground_pins=["2"]),                                # 1
-        _cap("C11", "100nF", "%s: filter" % div,
+        _cap("filter", "C11", "100nF", "%s: filter" % div,
              ground_pins=["2"]),                                # 2
     ]
     return Realization(
@@ -665,12 +686,14 @@ def _build_antenna(role, pools) -> Realization:
     match = "RF pi matching network (board: values TBD)"
     parts = [
         ae1,                                                    # 0
-        _passive("L1", "TBD", "inductor", match, "L",
+        _passive("match_series", "L1", "TBD", "inductor", match, "L",
                  terminals=[term("1", "passive"),
                             term("2", "passive", "LNA_IN", iface="rf",
                                  iface_member="require")]),     # 1
-        _cap("C7", "TBD", match, ground_pins=["2"]),            # 2
-        _cap("C9", "TBD", match, ground_pins=["2"]),            # 3
+        _cap("match_antenna", "C7",
+             "TBD", match, ground_pins=["2"]),  # 2
+        _cap("match_chip", "C9",
+             "TBD", match, ground_pins=["2"]),  # 3
     ]
     return Realization(
         parts=parts,
@@ -683,32 +706,32 @@ def _build_antenna(role, pools) -> Realization:
 # debug testpoints (real BOM items: TX/RX/3V3/GND/SCL/SDA taps)
 # ---------------------------------------------------------------------------
 
-def _tp(refdes: str, label: str, **kw) -> PartProto:
+def _tp(name: str, refdes: str, label: str, **kw) -> PartProto:
     return PartProto(
-        value=label, kind="test_point", prefix="TP", refdes=refdes,
+        value=label, kind="test_point", prefix="TP", refdes=refdes, name=name,
         terminals=kw.pop("terminals", [term("1", "passive", label)]), **kw)
 
 
 def _build_debug(role, pools) -> Realization:
     vdd = _vdd(role)
     parts = [
-        _tp("TP1", "TX",
+        _tp("tx", "TP1", "TX",
             terminals=[term("1", "signal", "TX", iface="prog_uart",
                             iface_member="require")]),          # 0
-        _tp("TP2", "RX",
+        _tp("rx", "TP2", "RX",
             terminals=[term("1", "signal", "RX", iface="prog_uart",
                             iface_member="require")]),          # 1
-        _tp("TP4", "3V3",
+        _tp("v33", "TP4", "3V3",
             terminals=[term("1", "power_in", "3V3", req_v=vdd)],
             power_pins=[("1", vdd)]),                           # 2
-        _tp("TP5", "GND",
+        _tp("gnd", "TP5", "GND",
             terminals=[term("1", "ground", "GND")],
             ground_pins=["1"]),                                 # 3
-        _tp("TP6", "SCL",
+        _tp("scl", "TP6", "SCL",
             terminals=[term("1", "signal", "SCL", iface="i2c",
                             iface_member="scl")],
             i2c_pins={"scl": "1"}),                             # 4
-        _tp("TP7", "SDA",
+        _tp("sda", "TP7", "SDA",
             terminals=[term("1", "signal", "SDA", iface="i2c",
                             iface_member="sda")],
             i2c_pins={"sda": "1"}),                             # 5

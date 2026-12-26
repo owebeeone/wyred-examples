@@ -6,6 +6,7 @@
       "authored": false,
       "for_demand": "reg",
       "kind": "capacitor",
+      "path": "reg/input_cap/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -27,6 +28,7 @@
       "authored": false,
       "for_demand": "reg",
       "kind": "capacitor",
+      "path": "reg/output_cap/1",
       "refdes": "C2",
       "terminals": [
         {
@@ -48,6 +50,7 @@
       "authored": false,
       "for_demand": "mcu.pwr",
       "kind": "capacitor",
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C3",
       "terminals": [
         {
@@ -69,6 +72,7 @@
       "authored": false,
       "for_demand": "sensor_a.pwr",
       "kind": "capacitor",
+      "path": "sensor_a/pwr/decouple/1",
       "refdes": "C4",
       "terminals": [
         {
@@ -90,6 +94,7 @@
       "authored": false,
       "for_demand": "sensor_b.pwr",
       "kind": "capacitor",
+      "path": "sensor_b/pwr/decouple/1",
       "refdes": "C5",
       "terminals": [
         {
@@ -111,6 +116,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "supply",
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -132,6 +138,7 @@
       "authored": false,
       "for_demand": "sensor_a.i2c",
       "kind": "resistor",
+      "path": "I2C0/pullup/sda",
       "refdes": "R1",
       "terminals": [
         {
@@ -153,6 +160,7 @@
       "authored": false,
       "for_demand": "sensor_a.i2c",
       "kind": "resistor",
+      "path": "I2C0/pullup/scl",
       "refdes": "R2",
       "terminals": [
         {
@@ -174,6 +182,7 @@
       "authored": true,
       "kind": "ldo",
       "l1_role": "reg",
+      "path": "reg",
       "refdes": "U1",
       "terminals": [
         {
@@ -201,6 +210,7 @@
       "authored": true,
       "kind": "mcu",
       "l1_role": "mcu",
+      "path": "mcu",
       "refdes": "U2",
       "terminals": [
         {
@@ -234,6 +244,7 @@
       "authored": true,
       "kind": "sensor",
       "l1_role": "sensor_a",
+      "path": "sensor_a",
       "refdes": "U3",
       "terminals": [
         {
@@ -267,6 +278,7 @@
       "authored": true,
       "kind": "sensor",
       "l1_role": "sensor_b",
+      "path": "sensor_b",
       "refdes": "U4",
       "terminals": [
         {
@@ -298,6 +310,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:c0a5a2194f4e3a69f32c877432bdedf8dd8bad301a1bf2f8933376d250d19e03",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {},

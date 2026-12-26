@@ -8,6 +8,7 @@
       "authored": true,
       "kind": "source",
       "logic_fn": null,
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -38,6 +39,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "nand",
+      "path": "quad",
       "refdes": "U1",
       "terminals": [
         {
@@ -176,6 +178,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": null,
+      "path": "glue_a",
       "refdes": "U2",
       "terminals": [
         {
@@ -242,6 +245,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": null,
+      "path": "glue_b",
       "refdes": "U3",
       "terminals": [
         {
@@ -282,6 +286,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "quad/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -492,5 +497,6 @@
       ],
       "voltage": null
     }
-  ]
+  ],
+  "release": "sha256:a8d107a89ea8ff44e377977b674522d70794fce2ab8b44adcc00e364992e4d0c"
 }

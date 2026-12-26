@@ -54,6 +54,7 @@
     }
   ],
   "path": "bom",
+  "release": "sha256:253406a5def612c73a7e465f33e72603e4cf36604252f56e824a1c0c878fdbee",
   "stamp": {
     "locks": {},
     "series": "A"

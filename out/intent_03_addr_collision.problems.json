@@ -1,0 +1,20 @@
+{
+  "design": "intent_03_addr_collision",
+  "format": "wyred.problems/1",
+  "problems": [
+    {
+      "code": "ADDR_COLLISION",
+      "level": "error",
+      "message": "address 0x48 on bus 'I2C0' is claimed by roles s1, s2",
+      "rules": [
+        "s1",
+        "s2"
+      ],
+      "source": {
+        "file": "corpus/intent_03_addr_collision.py",
+        "line": 22
+      }
+    }
+  ],
+  "release": "sha256:c2c02b01f93de34dcb6c800c71faec9caecd67cc34e4afd74fd7037a38807409"
+}

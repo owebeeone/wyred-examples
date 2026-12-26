@@ -1,0 +1,10 @@
+{
+  "design": "mppt_2420_hc",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:e4d6378135526d756f87c56c75fc1f23ea76ed930941b1cbe27b714cb394200d",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

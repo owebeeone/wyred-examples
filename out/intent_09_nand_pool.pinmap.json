@@ -37,6 +37,7 @@
       "authored": false,
       "for_demand": "quad.pwr",
       "kind": "capacitor",
+      "path": "quad/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -58,6 +59,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "supply",
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -79,6 +81,7 @@
       "authored": true,
       "kind": "logic_gate",
       "l1_role": "quad",
+      "path": "quad",
       "refdes": "U1",
       "terminals": [
         {
@@ -172,6 +175,7 @@
       "authored": true,
       "kind": "logic_gate",
       "l1_role": "glue_a",
+      "path": "glue_a",
       "refdes": "U2",
       "terminals": [
         {
@@ -217,6 +221,7 @@
       "authored": true,
       "kind": "logic_gate",
       "l1_role": "glue_b",
+      "path": "glue_b",
       "refdes": "U3",
       "terminals": [
         {
@@ -242,6 +247,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:a8d107a89ea8ff44e377977b674522d70794fce2ab8b44adcc00e364992e4d0c",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {},

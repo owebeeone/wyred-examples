@@ -1,0 +1,13 @@
+{
+  "design": "intent_04_oscillator",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "mcu": "U1",
+    "mcu/pwr/decouple/1": "C1",
+    "supply": "PS1",
+    "xtal": "Y1",
+    "xtal/load_cap/p1": "C2",
+    "xtal/load_cap/p2": "C3"
+  },
+  "release": "sha256:bb387b92ea4970cb241bffa0f47f14077ae64a0472c24e27bb3548979e687b13"
+}

@@ -29,6 +29,10 @@ thin driver runs
              again. Stage-when-present: a loud SKIP if the probe script or the
              goldens it guards are absent; the bench sub-check itself loud-SKIPs
              if the sibling wyred-bench checkout is absent.
+  3c. PART IDENTITY, GATE-WIRED — python3 run_identity_tests.py builds small
+             designs of its own and checks that every part has a lasting name,
+             printed numbers stay put when a design changes, and a changed
+             parts record stops a locked build.
   4. BOARD-AGREEMENT PROBES, GATE-WIRED (the R16/R25 lesson: out-of-gate
              probes are where defects live) —
              python3 watchy_agreement.py and python3 mppt_agreement.py,
@@ -43,7 +47,11 @@ thin driver runs
              net-partition 1.000000, 0 disagreeing pairs; MPPT:
              component overlap >= 0.9826, net-partition 1.000000, 0
              disagreeing pairs — the floors live IN the probes, next to
-             what they measure). The Watchy PLACEMENT demonstration
+             what they measure). easyduino_agreement.py joins them: it emits
+             easyduino_corpus/ into its own temp tree, runs the harness gate
+             and the audit on it, and holds the RP2040 design to the real
+             Easyduino board (224 shared pins, 0 differences, four broken
+             copies rejected). The Watchy PLACEMENT demonstration
              (WyredPlanPlacement 2.3) joins this same probe group with the
              same content-based readiness + ground-truth pin: watchy_
              placement_agreement.py emits the WatchyV1Placed intent
@@ -145,6 +153,7 @@ THIRD_PARTY = Path(os.environ.get("WYRED_THIRD_PARTY")
 # PROBE_REQUIRED_FILES precedent): a loud SKIP banner if the probe script or the
 # goldens it guards against are absent. Composition is subprocess-only.
 RUN_TESTPLAN_PROBES = HERE / "run_testplan_probes.py"
+IDENTITY_TESTS = HERE / "run_identity_tests.py"
 GOLDENS = WORKSPACE / "wyred-contract" / "goldens" / "ga019"
 
 PROBES = (
@@ -155,6 +164,10 @@ PROBES = (
      "mppt_2420_hc_reva.l2.json vs the Libre Solar MPPT 2420 HC board "
      "PCB (LVS golden) and shipped BOM CSVs "
      "(third-party/libre-solar-mppt-2420-hc)"),
+    ("easyduino_agreement.py",
+     "easyduino_corpus (own temp tree): harness gate + audit over the RP2040 "
+     "and ESP32-S3 designs; easyduino_rp2040_reva vs the real Easyduino "
+     "RP2040 board (third-party/easyduino), broken copies rejected"),
     ("watchy_placement_agreement.py",
      "watchy_v1_placed.placement.json (WatchyV1Placed subclasses the golden "
      "watchy_v1) vs the real Watchy board GEOMETRY: USB on the east edge, "
@@ -172,6 +185,8 @@ PROBE_REQUIRED_FILES = (
     THIRD_PARTY / "watchy" / "Watchy.kicad_pcb",
     THIRD_PARTY / "libre-solar-mppt-2420-hc" / "kicad"
     / "mppt-2420-hc.kicad_pcb",
+    THIRD_PARTY / "easyduino" / "Raspberry Pi Pico 2040"
+    / "Easyduino_RP2040.kicad_pcb",
 )
 
 # --- KiCad round-trip oracle stage (WyredPlanKicadExport step 2.2) -----------
@@ -292,7 +307,8 @@ def _skip_probes_warning(missing) -> None:
     print("!!! their agreement with the REAL boards' connectivity was NOT")
     print("!!! measured this run (recorded floors: Watchy overlap >=")
     print("!!! 0.9535, net-partition 1.000000; MPPT overlap >= 0.9826,")
-    print("!!! net-partition 1.000000, 0 disagreeing pairs).")
+    print("!!! net-partition 1.000000, 0 disagreeing pairs; Easyduino")
+    print("!!! 224 shared pins, 0 differences).")
     print(bang)
     print(flush=True)
 
@@ -522,6 +538,9 @@ def main(argv=None) -> int:
             _skip_testplan_probes_warning(tp_missing)
             testplan_note = ("testplan + bench-seam probes SKIPPED "
                              "(run_testplan_probes.py or goldens absent)")
+
+        label = "3c part names, numbers, releases and locks"
+        timings.append((label, _run(label, [py, IDENTITY_TESTS], cwd)))
 
         missing = [p for p in PROBE_REQUIRED_FILES if not p.is_file()]
         if not missing:

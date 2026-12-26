@@ -1,0 +1,10 @@
+{
+  "design": "intent_05b_nonequivalent",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:253406a5def612c73a7e465f33e72603e4cf36604252f56e824a1c0c878fdbee",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

@@ -14,6 +14,7 @@
       {
         "chosen_by": "solver",
         "part": "MCU-XTAL",
+        "path": "mcu",
         "refdes": "U1"
       }
     ],
@@ -21,6 +22,7 @@
       {
         "chosen_by": "solver",
         "part": "SRC-3.3V",
+        "path": "supply",
         "refdes": "PS1"
       }
     ],
@@ -28,11 +30,13 @@
       {
         "chosen_by": "solver",
         "part": "XTAL-8MHz",
+        "path": "xtal",
         "refdes": "Y1"
       }
     ]
   },
   "connector_pinout": [],
+  "release": "sha256:bb387b92ea4970cb241bffa0f47f14077ae64a0472c24e27bb3548979e687b13",
   "series": "A",
   "solver_version": "ga019-trivial-1",
   "stamp": {

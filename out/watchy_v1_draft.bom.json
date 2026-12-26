@@ -572,6 +572,7 @@
     }
   ],
   "path": "bom",
+  "release": "sha256:a626df07161fa12a23ea649272014080ea498fb15d274c506e63c314f6bfb900",
   "stamp": {
     "locks": {
       "external-interface": 0,

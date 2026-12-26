@@ -409,6 +409,7 @@
       "version": 1
     }
   },
+  "release": "sha256:29b1dd1ed1fc5180c5f89a36e788b02831684669c535f032f52b4a317da6a5f0",
   "series": "A",
   "solver_version": "ga019-trivial-1"
 }

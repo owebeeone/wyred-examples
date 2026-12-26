@@ -17,6 +17,7 @@
       {
         "chosen_by": "solver",
         "part": "RLOAD",
+        "path": "load_a",
         "refdes": "R1"
       }
     ],
@@ -24,6 +25,7 @@
       {
         "chosen_by": "solver",
         "part": "RLOAD",
+        "path": "load_b",
         "refdes": "R2"
       }
     ],
@@ -31,6 +33,7 @@
       {
         "chosen_by": "solver",
         "part": "LDO-12-3.3V",
+        "path": "reg33",
         "refdes": "U2"
       }
     ],
@@ -38,6 +41,7 @@
       {
         "chosen_by": "solver",
         "part": "LDO-12-5V",
+        "path": "reg5",
         "refdes": "U1"
       }
     ],
@@ -45,6 +49,7 @@
       {
         "chosen_by": "solver",
         "part": "SRC-12V",
+        "path": "src",
         "refdes": "PS1"
       }
     ]
@@ -53,6 +58,7 @@
   "escalations": [],
   "path": "records",
   "pool_spares": {},
+  "release": "sha256:70c005ec704165efbd239773637590e71b05c18d438373d22c8fd908da287ff8",
   "resolutions": {
     "load_a.pwr": "rail:+5V",
     "load_b.pwr": "rail:+3V3",

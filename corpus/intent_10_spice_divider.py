@@ -55,14 +55,17 @@ def _build_divider(role, pools):
     dem = next(d for d in role.get("demands", []) if d["iface"] == "power")
     v = float(dem["volts"])
     r_top = PartProto(
+        name="top",
         value="10k", kind="resistor", prefix="R",
         terminals=[term("A", "power_in", req_v=v), term("B", "passive")],
         power_pins=[("A", v)])                                      # 0: VIN->VOUT
     r_bot = PartProto(
+        name="low",
         value="10k", kind="resistor", prefix="R",
         terminals=[term("A", "passive"), term("B", "ground")],
         ground_pins=["B"])                                         # 1: VOUT->GND
     r_load = PartProto(
+        name="load",
         value="100k", kind="resistor", prefix="R",
         terminals=[term("A", "passive"), term("B", "ground")],
         ground_pins=["B"])                                         # 2: VOUT->GND

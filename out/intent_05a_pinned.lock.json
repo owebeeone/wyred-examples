@@ -1,0 +1,10 @@
+{
+  "design": "intent_05a_pinned",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:1973bd2cff805c642032f2db955cedfaa78e367082ab7003e599e6564cab5561",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

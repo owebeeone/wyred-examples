@@ -1,0 +1,11 @@
+{
+  "design": "intent_05a_uart_allocation",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "mcu": "U1",
+    "mcu/pwr/decouple/1": "C1",
+    "periph": "U2",
+    "supply": "PS1"
+  },
+  "release": "sha256:5dcd58d90c6438d05d16c4feb6c2e54d088c35975a82f598735bd971604b19b3"
+}

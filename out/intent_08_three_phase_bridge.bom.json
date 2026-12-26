@@ -172,6 +172,7 @@
     }
   ],
   "path": "bom",
+  "release": "sha256:0eb1ef78303f8558f384c97b646c78404dd51b5a6903e83d4bcedcd13e4bebd3",
   "stamp": {
     "locks": {
       "firmware-facing": 0

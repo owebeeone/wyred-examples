@@ -18,6 +18,7 @@
     },
     "series": "A"
   },
+  "release": "sha256:e54e36b53b4b3616aa83f4a9955fcf172e8bdd69caf1a7b54bb92ad301fbcc67",
   "tamper_locked_edit_codes": [
     "LOCK_VIOLATION"
   ],

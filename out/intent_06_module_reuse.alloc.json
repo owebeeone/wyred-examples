@@ -15,6 +15,7 @@
       {
         "chosen_by": "solver",
         "part": "MCU-I2C",
+        "path": "mcu",
         "refdes": "U1"
       }
     ],
@@ -22,6 +23,7 @@
       {
         "chosen_by": "solver",
         "part": "TMP-I2C",
+        "path": "s1/sensor",
         "refdes": "U2"
       }
     ],
@@ -29,6 +31,7 @@
       {
         "chosen_by": "solver",
         "part": "TMP-I2C",
+        "path": "s2/sensor",
         "refdes": "U3"
       }
     ],
@@ -36,11 +39,13 @@
       {
         "chosen_by": "solver",
         "part": "SRC-3.3V",
+        "path": "supply",
         "refdes": "PS1"
       }
     ]
   },
   "connector_pinout": [],
+  "release": "sha256:547add108641fae962aa2ecd5c78130c041d860cf998591a762b7189bb8b7903",
   "series": "A",
   "solver_version": "ga019-trivial-1",
   "stamp": {

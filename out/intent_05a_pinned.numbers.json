@@ -1,0 +1,11 @@
+{
+  "design": "intent_05a_pinned",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "mcu": "U1",
+    "mcu/pwr/decouple/1": "C1",
+    "periph": "U2",
+    "supply": "PS1"
+  },
+  "release": "sha256:1973bd2cff805c642032f2db955cedfaa78e367082ab7003e599e6564cab5561"
+}

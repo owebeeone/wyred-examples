@@ -19,7 +19,10 @@ For every ``*.l2.json`` the emit stage wrote to ``out/`` it, as SUBPROCESSES
      (``python3 -m wyred_kicad.roundtrip``): netlist -> board -> re-extraction;
   3. differences the source L2 against that re-extraction
      (``python3 -m wyred_kicad.differential``): a ``KEXPORT_ROUNDTRIP_DISAGREE``
-     is a nonzero exit and fails the run.
+     is a nonzero exit and fails the run;
+  4. turns every generated board into an AnchorSCAD model (``wyred_3d``), so a
+     board that cannot be modelled fails here. Set WYRED_BOARD_MODELS_DIR to
+     keep the models. A loud SKIP when wyred-3d has no usable Python.
 
 Fails on the FIRST nonzero subprocess exit. When the KiCad toolchain is absent
 the round-trip + differential degrade LOUDLY (``KEXPORT_TOOLCHAIN_UNAVAILABLE``,
@@ -30,6 +33,7 @@ wyred_kicad; every leg meets it only at files on disk.
 
 Path resolution (env overrides, else siblings of this file's workspace):
   WYRED_KICAD_SRC  -> the wyred-kicad checkout (else ../wyred-kicad)
+  WYRED_3D_PYTHON  -> Python with wyred-3d installed (else ../wyred-3d/.venv)
   WYRED_OUT_DIR    -> the emitted artifact dir (else ./out)
 
 Exit 0 iff every export/round-trip/differential exited 0.
@@ -49,6 +53,8 @@ WORKSPACE = HERE.parent                            # wyred-wz/
 
 KICAD_SRC = Path(os.environ.get("WYRED_KICAD_SRC") or WORKSPACE / "wyred-kicad")
 OUT = Path(os.environ.get("WYRED_OUT_DIR") or HERE / "out")
+THREED_PYTHON = Path(os.environ.get("WYRED_3D_PYTHON")
+                     or WORKSPACE / "wyred-3d" / ".venv" / "bin" / "python")
 FOOTPRINT_MAP = KICAD_SRC / "footprints" / "ga019.map.json"
 
 L2_SUFFIX = ".l2.json"
@@ -80,6 +86,31 @@ def _print_degradation_banner(stems) -> None:
     print("!!! realized round-trip connectivity was NOT differenced against the")
     print("!!! source L2 this run. Loud skip, never a silent green.")
     print(bang, flush=True)
+
+
+def _board_models(tmp: str, stems) -> int:
+    """Every generated board -> an AnchorSCAD model. Returns an exit code."""
+    scenes = [os.path.join(tmp, "%s.scene.json" % s) for s in stems]
+    absent = [os.path.basename(p) for p in scenes if not os.path.isfile(p)]
+    if absent:
+        print("kicad_roundtrip: FAIL -- no board geometry written: %s"
+              % ", ".join(absent))
+        return 1
+    if not THREED_PYTHON.is_file():
+        print("!!! SKIPPED: AnchorSCAD board models -- no Python at %s" % THREED_PYTHON)
+        print("!!! NOT VERIFIED: that every generated board can be modelled.",
+              flush=True)
+        return 0
+    keep = os.environ.get("WYRED_BOARD_MODELS_DIR")
+    target = str(Path(keep).resolve()) if keep else os.path.join(tmp, "models")
+    rc = subprocess.run([str(THREED_PYTHON), "-W", "ignore", "-m", "wyred_3d"]
+                        + scenes + ["--out", target]).returncode
+    if rc != 0:
+        print("kicad_roundtrip: FAIL -- wyred_3d exited %d" % rc)
+        return 1
+    print("kicad_roundtrip: all %d generated boards have an AnchorSCAD model"
+          % len(scenes))
+    return 0
 
 
 def main() -> int:
@@ -140,6 +171,9 @@ def main() -> int:
                 degraded.append(stem)
             else:
                 agreed.append(stem)
+
+        if agreed and _board_models(tmp, agreed) != 0:
+            return 1
 
     print("-" * 72)
     if degraded:

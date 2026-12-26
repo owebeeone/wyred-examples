@@ -6,6 +6,7 @@
       "authored": false,
       "for_demand": "reg5",
       "kind": "capacitor",
+      "path": "reg5/input_cap/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -27,6 +28,7 @@
       "authored": false,
       "for_demand": "reg5",
       "kind": "capacitor",
+      "path": "reg5/output_cap/1",
       "refdes": "C2",
       "terminals": [
         {
@@ -48,6 +50,7 @@
       "authored": false,
       "for_demand": "reg33",
       "kind": "capacitor",
+      "path": "reg33/input_cap/1",
       "refdes": "C3",
       "terminals": [
         {
@@ -69,6 +72,7 @@
       "authored": false,
       "for_demand": "reg33",
       "kind": "capacitor",
+      "path": "reg33/output_cap/1",
       "refdes": "C4",
       "terminals": [
         {
@@ -90,6 +94,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "src",
+      "path": "src",
       "refdes": "PS1",
       "terminals": [
         {
@@ -111,6 +116,7 @@
       "authored": true,
       "kind": "resistor",
       "l1_role": "load_a",
+      "path": "load_a",
       "refdes": "R1",
       "terminals": [
         {
@@ -132,6 +138,7 @@
       "authored": true,
       "kind": "resistor",
       "l1_role": "load_b",
+      "path": "load_b",
       "refdes": "R2",
       "terminals": [
         {
@@ -153,6 +160,7 @@
       "authored": true,
       "kind": "ldo",
       "l1_role": "reg5",
+      "path": "reg5",
       "refdes": "U1",
       "terminals": [
         {
@@ -180,6 +188,7 @@
       "authored": true,
       "kind": "ldo",
       "l1_role": "reg33",
+      "path": "reg33",
       "refdes": "U2",
       "terminals": [
         {
@@ -205,6 +214,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:70c005ec704165efbd239773637590e71b05c18d438373d22c8fd908da287ff8",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {},

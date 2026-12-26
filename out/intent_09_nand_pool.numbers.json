@@ -1,0 +1,12 @@
+{
+  "design": "intent_09_nand_pool",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "glue_a": "U2",
+    "glue_b": "U3",
+    "quad": "U1",
+    "quad/pwr/decouple/1": "C1",
+    "supply": "PS1"
+  },
+  "release": "sha256:a8d107a89ea8ff44e377977b674522d70794fce2ab8b44adcc00e364992e4d0c"
+}

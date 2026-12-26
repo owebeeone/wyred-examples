@@ -19,6 +19,7 @@
   },
   "not_simulated": [],
   "path": "cir_confession",
+  "release": "sha256:66c81a87844f022fb0aa06e85411dc1d9bce9f60a68beb39400e966fa5141af7",
   "stamp": {
     "locks": {},
     "series": "A"

@@ -1,0 +1,10 @@
+{
+  "design": "watchy_v1_draft",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:a626df07161fa12a23ea649272014080ea498fb15d274c506e63c314f6bfb900",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

@@ -8,6 +8,7 @@
       "authored": true,
       "kind": "source",
       "logic_fn": null,
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -38,6 +39,7 @@
       "authored": true,
       "kind": "mcu",
       "logic_fn": null,
+      "path": "mcu",
       "refdes": "U1",
       "terminals": [
         {
@@ -123,6 +125,7 @@
       "authored": true,
       "kind": "source",
       "logic_fn": null,
+      "path": "drive/bus_src",
       "refdes": "PS2",
       "terminals": [
         {
@@ -154,6 +157,7 @@
       "authored": true,
       "kind": "source",
       "logic_fn": null,
+      "path": "drive/drv_src",
       "refdes": "PS3",
       "terminals": [
         {
@@ -184,6 +188,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge1/hs",
       "refdes": "Q1",
       "terminals": [
         {
@@ -223,6 +228,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge1/hs/driver",
       "refdes": "U2",
       "terminals": [
         {
@@ -289,6 +295,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge1/ls",
       "refdes": "Q2",
       "terminals": [
         {
@@ -328,6 +335,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge1/ls/driver",
       "refdes": "U3",
       "terminals": [
         {
@@ -394,6 +402,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge2/hs",
       "refdes": "Q3",
       "terminals": [
         {
@@ -433,6 +442,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge2/hs/driver",
       "refdes": "U4",
       "terminals": [
         {
@@ -499,6 +509,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge2/ls",
       "refdes": "Q4",
       "terminals": [
         {
@@ -538,6 +549,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge2/ls/driver",
       "refdes": "U5",
       "terminals": [
         {
@@ -604,6 +616,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge3/hs",
       "refdes": "Q5",
       "terminals": [
         {
@@ -643,6 +656,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge3/hs/driver",
       "refdes": "U6",
       "terminals": [
         {
@@ -709,6 +723,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "drive/bridge3/ls",
       "refdes": "Q6",
       "terminals": [
         {
@@ -748,6 +763,7 @@
       "authored": true,
       "kind": "logic_gate",
       "logic_fn": "buf",
+      "path": "drive/bridge3/ls/driver",
       "refdes": "U7",
       "terminals": [
         {
@@ -815,6 +831,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -846,6 +863,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge1/hs/gate_pwr/decouple/1",
       "refdes": "C2",
       "terminals": [
         {
@@ -877,6 +895,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge1/ls/gate_pwr/decouple/1",
       "refdes": "C3",
       "terminals": [
         {
@@ -908,6 +927,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge2/hs/gate_pwr/decouple/1",
       "refdes": "C4",
       "terminals": [
         {
@@ -939,6 +959,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge2/ls/gate_pwr/decouple/1",
       "refdes": "C5",
       "terminals": [
         {
@@ -970,6 +991,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge3/hs/gate_pwr/decouple/1",
       "refdes": "C6",
       "terminals": [
         {
@@ -1001,6 +1023,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge3/ls/gate_pwr/decouple/1",
       "refdes": "C7",
       "terminals": [
         {
@@ -1032,6 +1055,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge1/interlock/not_hs",
       "refdes": "U8",
       "terminals": [
         {
@@ -1063,6 +1087,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge1/interlock/and_hs",
       "refdes": "U9",
       "terminals": [
         {
@@ -1103,6 +1128,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge1/interlock/not_ls",
       "refdes": "U10",
       "terminals": [
         {
@@ -1134,6 +1160,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge1/interlock/and_ls",
       "refdes": "U11",
       "terminals": [
         {
@@ -1174,6 +1201,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge2/interlock/not_hs",
       "refdes": "U12",
       "terminals": [
         {
@@ -1205,6 +1233,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge2/interlock/and_hs",
       "refdes": "U13",
       "terminals": [
         {
@@ -1245,6 +1274,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge2/interlock/not_ls",
       "refdes": "U14",
       "terminals": [
         {
@@ -1276,6 +1306,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge2/interlock/and_ls",
       "refdes": "U15",
       "terminals": [
         {
@@ -1316,6 +1347,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge3/interlock/not_hs",
       "refdes": "U16",
       "terminals": [
         {
@@ -1347,6 +1379,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge3/interlock/and_hs",
       "refdes": "U17",
       "terminals": [
         {
@@ -1387,6 +1420,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "not",
+      "path": "drive/bridge3/interlock/not_ls",
       "refdes": "U18",
       "terminals": [
         {
@@ -1418,6 +1452,7 @@
       "authored": false,
       "kind": "logic_gate",
       "logic_fn": "and",
+      "path": "drive/bridge3/interlock/and_ls",
       "refdes": "U19",
       "terminals": [
         {
@@ -1458,6 +1493,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge1/hs/gate_pwr/bootstrap/diode",
       "refdes": "D1",
       "terminals": [
         {
@@ -1489,6 +1525,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge1/hs/gate_pwr/bootstrap/cap",
       "refdes": "C8",
       "terminals": [
         {
@@ -1520,6 +1557,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge1/ls/gate_pwr/bootstrap/diode",
       "refdes": "D2",
       "terminals": [
         {
@@ -1551,6 +1589,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge1/ls/gate_pwr/bootstrap/cap",
       "refdes": "C9",
       "terminals": [
         {
@@ -1582,6 +1621,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge2/hs/gate_pwr/bootstrap/diode",
       "refdes": "D3",
       "terminals": [
         {
@@ -1613,6 +1653,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge2/hs/gate_pwr/bootstrap/cap",
       "refdes": "C10",
       "terminals": [
         {
@@ -1644,6 +1685,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge2/ls/gate_pwr/bootstrap/diode",
       "refdes": "D4",
       "terminals": [
         {
@@ -1675,6 +1717,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge2/ls/gate_pwr/bootstrap/cap",
       "refdes": "C11",
       "terminals": [
         {
@@ -1706,6 +1749,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge3/hs/gate_pwr/bootstrap/diode",
       "refdes": "D5",
       "terminals": [
         {
@@ -1737,6 +1781,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge3/hs/gate_pwr/bootstrap/cap",
       "refdes": "C12",
       "terminals": [
         {
@@ -1768,6 +1813,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "drive/bridge3/ls/gate_pwr/bootstrap/diode",
       "refdes": "D6",
       "terminals": [
         {
@@ -1799,6 +1845,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "drive/bridge3/ls/gate_pwr/bootstrap/cap",
       "refdes": "C13",
       "terminals": [
         {
@@ -2706,5 +2753,6 @@
       ],
       "voltage": null
     }
-  ]
+  ],
+  "release": "sha256:0eb1ef78303f8558f384c97b646c78404dd51b5a6903e83d4bcedcd13e4bebd3"
 }

@@ -8,6 +8,7 @@
       "authored": true,
       "kind": "source",
       "logic_fn": null,
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -38,6 +39,7 @@
       "authored": true,
       "kind": "mcu",
       "logic_fn": null,
+      "path": "mcu",
       "refdes": "U1",
       "terminals": [
         {
@@ -122,6 +124,7 @@
       "authored": true,
       "kind": "uart_device",
       "logic_fn": null,
+      "path": "periph",
       "refdes": "U2",
       "terminals": [
         {
@@ -171,6 +174,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -276,5 +280,6 @@
       ],
       "voltage": null
     }
-  ]
+  ],
+  "release": "sha256:5dcd58d90c6438d05d16c4feb6c2e54d088c35975a82f598735bd971604b19b3"
 }

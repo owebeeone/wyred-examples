@@ -1,0 +1,10 @@
+{
+  "design": "intent_06_module_reuse",
+  "format": "wyred.lock/1",
+  "parts": {},
+  "release": "sha256:547add108641fae962aa2ecd5c78130c041d860cf998591a762b7189bb8b7903",
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

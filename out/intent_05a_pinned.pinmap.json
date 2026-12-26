@@ -17,6 +17,7 @@
       "authored": false,
       "for_demand": "mcu.pwr",
       "kind": "capacitor",
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -38,6 +39,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "supply",
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -59,6 +61,7 @@
       "authored": true,
       "kind": "mcu",
       "l1_role": "mcu",
+      "path": "mcu",
       "refdes": "U1",
       "terminals": [
         {
@@ -116,6 +119,7 @@
       "authored": true,
       "kind": "uart_device",
       "l1_role": "periph",
+      "path": "periph",
       "refdes": "U2",
       "terminals": [
         {
@@ -147,6 +151,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:1973bd2cff805c642032f2db955cedfaa78e367082ab7003e599e6564cab5561",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {

@@ -1,0 +1,12 @@
+{
+  "design": "intent_05b_nonequivalent",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "bitbang": "U2",
+    "mcu": "U1",
+    "mcu/pwr/decouple/1": "C1",
+    "periph": "U3",
+    "supply": "PS1"
+  },
+  "release": "sha256:253406a5def612c73a7e465f33e72603e4cf36604252f56e824a1c0c878fdbee"
+}

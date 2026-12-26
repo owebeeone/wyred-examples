@@ -1,0 +1,27 @@
+{
+  "design": "easyduino_rp2040_reva",
+  "format": "wyred.lock/1",
+  "parts": {
+    "alps-alpine/skrpace010": "sha256:ed4543ac8b0eab420cb1156d2539e2df3ead9cc49da95a5e995a78267b78af97",
+    "g-switch/gt-usb-7010asv": "sha256:9dcba090085cd295e0887fa0703cd8c55c4f37c94006e60b48a145c20465bb53",
+    "generic/capacitor/0402/100nf": "sha256:dcf7574250edcbd3fb59ba724ba32875ba319c85bccfd3a0bd95f36ee273316d",
+    "generic/capacitor/0402/1uf": "sha256:f9c7b3ed67ceb8e9b7c6528ace73bdd5409099462b47082dd1c850a7738ef4b2",
+    "generic/capacitor/0402/27pf": "sha256:239b50a127068b0defb89902d4ed23b52d2ea3f4134331ddf292f7d10265f492",
+    "generic/crystal/3225-4/12mhz": "sha256:499ef7843a43cfa4f2039eca82cf49f95533bdb10d869550adb8702458063264",
+    "generic/led/0402/lcsc-c434448": "sha256:d5408f405ed85fc2bbe5e014654c75956d3532548ef7e808b9554a93712fbab9",
+    "generic/pin_header/2.54mm/1x03": "sha256:086a895cf2fd830378633dc29dcbb67142d6443aabdefc4840d54b5c1432c050",
+    "generic/pin_header/2.54mm/1x20": "sha256:00f147d19c9bf2c6e6482087263923cad115578acf039353c57a8e9f5757b435",
+    "generic/resistor/0402/1k": "sha256:b674d25a3ceb0f3cb455f066661b38549499f6da91df4ee93c034df898981587",
+    "generic/resistor/0402/27ohm": "sha256:0400f06bc6212e6c8c0c8f773c29e4ebfcf8fd9a5db060b4e7b4166b11af893e",
+    "generic/resistor/0402/5.1k": "sha256:ce353e9f1ba97a38c10919b214a129997c9cc147f07dcf5176c50c88737949ca",
+    "generic/schottky_diode/sod-123/lcsc-c8598": "sha256:b6564b08a78f7ffb7eadfb5433172fdc55efc8c56db9dc061b32def0007d31aa",
+    "jst/bm03b-srss-tb": "sha256:604bd38ad05ce16db36b3d7e33d92435cf68722f68f6099bddf22533eb25b653",
+    "raspberry-pi/rp2040": "sha256:d9b2654eda081014392cf849d9f2dfad6d50d5303ccadeabaffc680c823f26c1",
+    "torex/xc6206p332mr": "sha256:45894c2d9169267251ff1704d5e5990af2685467cfd0b48eedcb4a582bc0e296",
+    "winbond/w25q16jvuxiq": "sha256:8eda6d93b0ba439d7f9ed06ec962d94e91c79773d4ef7b4b44a055ccf9423009"
+  },
+  "tools": {
+    "contract": "v4-ga019",
+    "wyred": "0.2.0"
+  }
+}

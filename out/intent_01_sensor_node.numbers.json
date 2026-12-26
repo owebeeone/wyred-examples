@@ -1,0 +1,19 @@
+{
+  "design": "intent_01_sensor_node",
+  "format": "wyred.numbers/1",
+  "numbers": {
+    "I2C0/pullup/scl": "R2",
+    "I2C0/pullup/sda": "R1",
+    "mcu": "U2",
+    "mcu/pwr/decouple/1": "C3",
+    "reg": "U1",
+    "reg/input_cap/1": "C1",
+    "reg/output_cap/1": "C2",
+    "sensor_a": "U3",
+    "sensor_a/pwr/decouple/1": "C4",
+    "sensor_b": "U4",
+    "sensor_b/pwr/decouple/1": "C5",
+    "supply": "PS1"
+  },
+  "release": "sha256:c0a5a2194f4e3a69f32c877432bdedf8dd8bad301a1bf2f8933376d250d19e03"
+}

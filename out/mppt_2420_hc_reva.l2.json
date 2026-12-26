@@ -7,6 +7,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "solar",
       "refdes": "J1",
       "terminals": [
         {
@@ -38,6 +39,7 @@
       "authored": false,
       "kind": "varistor",
       "logic_fn": null,
+      "path": "solar/varistor",
       "refdes": "RV2",
       "terminals": [
         {
@@ -69,6 +71,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "solar/rf_bypass",
       "refdes": "C17",
       "terminals": [
         {
@@ -100,6 +103,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "solar/tap_return",
       "refdes": "TP5",
       "terminals": [
         {
@@ -122,6 +126,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "solar/tap_hv",
       "refdes": "TP7",
       "terminals": [
         {
@@ -143,6 +148,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "battery",
       "refdes": "J2",
       "terminals": [
         {
@@ -173,6 +179,7 @@
       "authored": true,
       "kind": "fuse_holder",
       "logic_fn": null,
+      "path": "battery/fuse_holder",
       "refdes": "XF1",
       "terminals": [
         {
@@ -204,6 +211,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "battery/rf_bypass",
       "refdes": "C8",
       "terminals": [
         {
@@ -234,6 +242,7 @@
       "authored": true,
       "kind": "gate_driver",
       "logic_fn": null,
+      "path": "dcdc",
       "refdes": "U1",
       "terminals": [
         {
@@ -318,6 +327,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "dcdc/hs_fet",
       "refdes": "Q1",
       "terminals": [
         {
@@ -366,6 +376,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "dcdc/ls_fet",
       "refdes": "Q2",
       "terminals": [
         {
@@ -414,6 +425,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "dcdc/return_fet",
       "refdes": "Q3",
       "terminals": [
         {
@@ -462,6 +474,7 @@
       "authored": true,
       "kind": "inductor",
       "logic_fn": null,
+      "path": "dcdc/inductor",
       "refdes": "L1",
       "terminals": [
         {
@@ -492,6 +505,7 @@
       "authored": true,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/shunt",
       "refdes": "R6",
       "terminals": [
         {
@@ -522,6 +536,7 @@
       "authored": true,
       "kind": "current_sense",
       "logic_fn": null,
+      "path": "dcdc/sense_amp",
       "refdes": "U3",
       "terminals": [
         {
@@ -589,6 +604,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/hs_gate",
       "refdes": "R1",
       "terminals": [
         {
@@ -620,6 +636,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/ls_gate",
       "refdes": "R2",
       "terminals": [
         {
@@ -651,6 +668,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/boot_feed",
       "refdes": "R3",
       "terminals": [
         {
@@ -682,6 +700,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/boot_series",
       "refdes": "R5",
       "terminals": [
         {
@@ -713,6 +732,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "dcdc/boot_diode",
       "refdes": "D16",
       "terminals": [
         {
@@ -744,6 +764,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/boot_cap",
       "refdes": "C10",
       "terminals": [
         {
@@ -775,6 +796,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "dcdc/hs_speedup",
       "refdes": "D14",
       "terminals": [
         {
@@ -806,6 +828,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "dcdc/ls_speedup",
       "refdes": "D15",
       "terminals": [
         {
@@ -837,6 +860,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "dcdc/return_charge",
       "refdes": "D7",
       "terminals": [
         {
@@ -868,6 +892,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/return_bleed",
       "refdes": "R56",
       "terminals": [
         {
@@ -899,6 +924,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/snub_cap",
       "refdes": "C6",
       "terminals": [
         {
@@ -930,6 +956,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/snub_1",
       "refdes": "R4",
       "terminals": [
         {
@@ -961,6 +988,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/snub_2",
       "refdes": "R12",
       "terminals": [
         {
@@ -992,6 +1020,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/hv_bulk_1",
       "refdes": "C1",
       "terminals": [
         {
@@ -1023,6 +1052,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/hv_bulk_2",
       "refdes": "C2",
       "terminals": [
         {
@@ -1054,6 +1084,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/hv_ceramic_1",
       "refdes": "C3",
       "terminals": [
         {
@@ -1085,6 +1116,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/hv_ceramic_2",
       "refdes": "C4",
       "terminals": [
         {
@@ -1116,6 +1148,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/bat_bulk_1",
       "refdes": "C5",
       "terminals": [
         {
@@ -1147,6 +1180,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/bat_bulk_2",
       "refdes": "C27",
       "terminals": [
         {
@@ -1178,6 +1212,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/film_vbus",
       "refdes": "C44",
       "terminals": [
         {
@@ -1209,6 +1244,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/film_inductor",
       "refdes": "C42",
       "terminals": [
         {
@@ -1240,6 +1276,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/sense_p",
       "refdes": "R8",
       "terminals": [
         {
@@ -1271,6 +1308,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/sense_n",
       "refdes": "R9",
       "terminals": [
         {
@@ -1302,6 +1340,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/sense_filter",
       "refdes": "C11",
       "terminals": [
         {
@@ -1333,6 +1372,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/i_adc_series",
       "refdes": "R10",
       "terminals": [
         {
@@ -1364,6 +1404,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/i_adc_filter",
       "refdes": "C15",
       "terminals": [
         {
@@ -1395,6 +1436,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/v_hv_top",
       "refdes": "R13",
       "terminals": [
         {
@@ -1426,6 +1468,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/v_hv_low",
       "refdes": "R14",
       "terminals": [
         {
@@ -1457,6 +1500,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/v_hv_filter",
       "refdes": "C14",
       "terminals": [
         {
@@ -1488,6 +1532,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/v_lv_top",
       "refdes": "R17",
       "terminals": [
         {
@@ -1519,6 +1564,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "dcdc/v_lv_low",
       "refdes": "R18",
       "terminals": [
         {
@@ -1550,6 +1596,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/v_lv_filter",
       "refdes": "C16",
       "terminals": [
         {
@@ -1581,6 +1628,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "dcdc/sense_decouple",
       "refdes": "C13",
       "terminals": [
         {
@@ -1612,6 +1660,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_i",
       "refdes": "TP1",
       "terminals": [
         {
@@ -1634,6 +1683,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_v_hv",
       "refdes": "TP3",
       "terminals": [
         {
@@ -1656,6 +1706,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_v_lv",
       "refdes": "TP6",
       "terminals": [
         {
@@ -1678,6 +1729,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_vbus",
       "refdes": "TP8",
       "terminals": [
         {
@@ -1700,6 +1752,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_pwm_hs",
       "refdes": "TP21",
       "terminals": [
         {
@@ -1722,6 +1775,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "dcdc/tap_pwm_ls",
       "refdes": "TP22",
       "terminals": [
         {
@@ -1743,6 +1797,7 @@
       "authored": true,
       "kind": "buck_regulator",
       "logic_fn": null,
+      "path": "psu",
       "refdes": "U4",
       "terminals": [
         {
@@ -1809,6 +1864,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "psu/harvest_fet",
       "refdes": "Q4",
       "terminals": [
         {
@@ -1848,6 +1904,7 @@
       "authored": true,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "psu/v12_follower",
       "refdes": "T10",
       "terminals": [
         {
@@ -1887,6 +1944,7 @@
       "authored": true,
       "kind": "diode",
       "logic_fn": null,
+      "path": "psu/v12_diode",
       "refdes": "D10",
       "terminals": [
         {
@@ -1917,6 +1975,7 @@
       "authored": true,
       "kind": "diode",
       "logic_fn": null,
+      "path": "psu/v12_zener",
       "refdes": "D5",
       "terminals": [
         {
@@ -1957,6 +2016,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/v12_bias",
       "refdes": "R64",
       "terminals": [
         {
@@ -1988,6 +2048,7 @@
       "authored": false,
       "kind": "inductor",
       "logic_fn": null,
+      "path": "psu/in_inductor",
       "refdes": "L2",
       "terminals": [
         {
@@ -2019,6 +2080,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/in_bulk",
       "refdes": "C18",
       "terminals": [
         {
@@ -2050,6 +2112,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/in_ceramic",
       "refdes": "C40",
       "terminals": [
         {
@@ -2081,6 +2144,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/v12_out_1",
       "refdes": "C12",
       "terminals": [
         {
@@ -2112,6 +2176,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/v12_out_2",
       "refdes": "C41",
       "terminals": [
         {
@@ -2143,6 +2208,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/buck_in",
       "refdes": "C19",
       "terminals": [
         {
@@ -2174,6 +2240,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/buck_boot",
       "refdes": "C20",
       "terminals": [
         {
@@ -2205,6 +2272,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "psu/buck_catch",
       "refdes": "D1",
       "terminals": [
         {
@@ -2236,6 +2304,7 @@
       "authored": false,
       "kind": "inductor",
       "logic_fn": null,
+      "path": "psu/buck_inductor",
       "refdes": "L3",
       "terminals": [
         {
@@ -2267,6 +2336,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/fb_top",
       "refdes": "R23",
       "terminals": [
         {
@@ -2298,6 +2368,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/fb_low",
       "refdes": "R24",
       "terminals": [
         {
@@ -2329,6 +2400,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/buck_out_1",
       "refdes": "C21",
       "terminals": [
         {
@@ -2360,6 +2432,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/buck_out_2",
       "refdes": "C23",
       "terminals": [
         {
@@ -2390,6 +2463,7 @@
       "authored": true,
       "kind": "diode",
       "logic_fn": null,
+      "path": "psu/harvest_clamp",
       "refdes": "D9",
       "terminals": [
         {
@@ -2430,6 +2504,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/harvest_pullup",
       "refdes": "R60",
       "terminals": [
         {
@@ -2461,6 +2536,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/harvest_series",
       "refdes": "R66",
       "terminals": [
         {
@@ -2492,6 +2568,7 @@
       "authored": false,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "psu/cutoff",
       "refdes": "T2",
       "terminals": [
         {
@@ -2532,6 +2609,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/cutoff_bias",
       "refdes": "R19",
       "terminals": [
         {
@@ -2563,6 +2641,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/cutoff_feedback",
       "refdes": "R65",
       "terminals": [
         {
@@ -2594,6 +2673,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/pump_idle",
       "refdes": "R15",
       "terminals": [
         {
@@ -2625,6 +2705,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/pump_base",
       "refdes": "R16",
       "terminals": [
         {
@@ -2656,6 +2737,7 @@
       "authored": false,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "psu/pump_shifter",
       "refdes": "T1",
       "terminals": [
         {
@@ -2696,6 +2778,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/pump_pullup",
       "refdes": "R22",
       "terminals": [
         {
@@ -2727,6 +2810,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "psu/pump_drive",
       "refdes": "R25",
       "terminals": [
         {
@@ -2758,6 +2842,7 @@
       "authored": false,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "psu/pump_push",
       "refdes": "T3",
       "terminals": [
         {
@@ -2798,6 +2883,7 @@
       "authored": false,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "psu/pump_pull",
       "refdes": "T4",
       "terminals": [
         {
@@ -2838,6 +2924,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/pump_flying",
       "refdes": "C25",
       "terminals": [
         {
@@ -2869,6 +2956,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "psu/pump_rectifier",
       "refdes": "D4",
       "terminals": [
         {
@@ -2909,6 +2997,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "psu/pump_out",
       "refdes": "C24",
       "terminals": [
         {
@@ -2940,6 +3029,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "psu/tap_v12",
       "refdes": "TP4",
       "terminals": [
         {
@@ -2962,6 +3052,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "psu/tap_input",
       "refdes": "TP9",
       "terminals": [
         {
@@ -2984,6 +3075,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "psu/tap_cp",
       "refdes": "TP10",
       "terminals": [
         {
@@ -3006,6 +3098,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "psu/tap_v33",
       "refdes": "TP11",
       "terminals": [
         {
@@ -3027,6 +3120,7 @@
       "authored": true,
       "kind": "mcu",
       "logic_fn": null,
+      "path": "mcu",
       "refdes": "U2",
       "terminals": [
         {
@@ -3472,6 +3566,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdd_1",
       "refdes": "C22",
       "terminals": [
         {
@@ -3503,6 +3598,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdd_2",
       "refdes": "C30",
       "terminals": [
         {
@@ -3534,6 +3630,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdd_3",
       "refdes": "C31",
       "terminals": [
         {
@@ -3565,6 +3662,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdd_4",
       "refdes": "C32",
       "terminals": [
         {
@@ -3596,6 +3694,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdd_bulk",
       "refdes": "C33",
       "terminals": [
         {
@@ -3627,6 +3726,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "mcu/vdda_feed",
       "refdes": "R40",
       "terminals": [
         {
@@ -3658,6 +3758,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdda",
       "refdes": "C34",
       "terminals": [
         {
@@ -3689,6 +3790,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vdda_bulk",
       "refdes": "C39",
       "terminals": [
         {
@@ -3720,6 +3822,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vref",
       "refdes": "C48",
       "terminals": [
         {
@@ -3751,6 +3854,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/vref_bulk",
       "refdes": "C49",
       "terminals": [
         {
@@ -3782,6 +3886,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "mcu/nrst_filter",
       "refdes": "C29",
       "terminals": [
         {
@@ -3813,6 +3918,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "mcu/scl_pullup",
       "refdes": "R20",
       "terminals": [
         {
@@ -3844,6 +3950,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "mcu/sda_pullup",
       "refdes": "R21",
       "terminals": [
         {
@@ -3874,6 +3981,7 @@
       "authored": true,
       "kind": "resonator",
       "logic_fn": null,
+      "path": "xtal",
       "refdes": "Y1",
       "terminals": [
         {
@@ -3913,6 +4021,7 @@
       "authored": true,
       "kind": "flash",
       "logic_fn": null,
+      "path": "flash",
       "refdes": "U6",
       "terminals": [
         {
@@ -3998,6 +4107,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "flash/mosi_series",
       "refdes": "R27",
       "terminals": [
         {
@@ -4029,6 +4139,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "flash/miso_series",
       "refdes": "R28",
       "terminals": [
         {
@@ -4060,6 +4171,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "flash/sck_series",
       "refdes": "R32",
       "terminals": [
         {
@@ -4091,6 +4203,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "flash/sck_pulldown",
       "refdes": "R30",
       "terminals": [
         {
@@ -4122,6 +4235,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "flash/cs_pullup",
       "refdes": "R31",
       "terminals": [
         {
@@ -4152,6 +4266,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "uext",
       "refdes": "J7",
       "terminals": [
         {
@@ -4254,6 +4369,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "console",
       "refdes": "P1",
       "terminals": [
         {
@@ -4284,6 +4400,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "swd",
       "refdes": "SWD1",
       "terminals": [
         {
@@ -4341,6 +4458,7 @@
       "authored": true,
       "kind": "thermistor",
       "logic_fn": null,
+      "path": "temp",
       "refdes": "RT1",
       "terminals": [
         {
@@ -4371,6 +4489,7 @@
       "authored": true,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "temp/divider",
       "refdes": "R7",
       "terminals": [
         {
@@ -4402,6 +4521,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "temp/filter",
       "refdes": "C9",
       "terminals": [
         {
@@ -4433,6 +4553,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "temp/tap",
       "refdes": "TP15",
       "terminals": [
         {
@@ -4454,6 +4575,7 @@
       "authored": true,
       "kind": "led",
       "logic_fn": null,
+      "path": "leds/led1",
       "refdes": "LED1",
       "terminals": [
         {
@@ -4502,6 +4624,7 @@
       "authored": true,
       "kind": "led",
       "logic_fn": null,
+      "path": "leds/led2",
       "refdes": "LED2",
       "terminals": [
         {
@@ -4551,6 +4674,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "leds/led1_series",
       "refdes": "R29",
       "terminals": [
         {
@@ -4582,6 +4706,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "leds/led2_series",
       "refdes": "R26",
       "terminals": [
         {
@@ -4613,6 +4738,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "leds/tap_led1_a",
       "refdes": "TP12",
       "terminals": [
         {
@@ -4635,6 +4761,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "leds/tap_led1_k",
       "refdes": "TP13",
       "terminals": [
         {
@@ -4657,6 +4784,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "leds/tap_led2_a",
       "refdes": "TP14",
       "terminals": [
         {
@@ -4679,6 +4807,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "leds/tap_led2_k",
       "refdes": "TP20",
       "terminals": [
         {
@@ -4700,6 +4829,7 @@
       "authored": true,
       "kind": "can_transceiver",
       "logic_fn": null,
+      "path": "can",
       "refdes": "U7",
       "terminals": [
         {
@@ -4784,6 +4914,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "can/port_1",
       "refdes": "J4",
       "terminals": [
         {
@@ -4868,6 +4999,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "can/port_2",
       "refdes": "J5",
       "terminals": [
         {
@@ -4952,6 +5084,7 @@
       "authored": true,
       "kind": "diode",
       "logic_fn": null,
+      "path": "can/supply_diode",
       "refdes": "D2",
       "terminals": [
         {
@@ -4983,6 +5116,7 @@
       "authored": false,
       "kind": "jumper",
       "logic_fn": null,
+      "path": "can/term_jumper",
       "refdes": "JP1",
       "terminals": [
         {
@@ -5014,6 +5148,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "can/termination",
       "refdes": "R11",
       "terminals": [
         {
@@ -5045,6 +5180,7 @@
       "authored": false,
       "kind": "fuse",
       "logic_fn": null,
+      "path": "can/fuse_1",
       "refdes": "F2",
       "terminals": [
         {
@@ -5076,6 +5212,7 @@
       "authored": false,
       "kind": "fuse",
       "logic_fn": null,
+      "path": "can/fuse_2",
       "refdes": "F3",
       "terminals": [
         {
@@ -5107,6 +5244,7 @@
       "authored": false,
       "kind": "diode",
       "logic_fn": null,
+      "path": "can/bus_diode",
       "refdes": "D6",
       "terminals": [
         {
@@ -5138,6 +5276,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "can/decouple",
       "refdes": "C7",
       "terminals": [
         {
@@ -5169,6 +5308,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "can/tap_tx",
       "refdes": "TP17",
       "terminals": [
         {
@@ -5191,6 +5331,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "can/tap_stb",
       "refdes": "TP18",
       "terminals": [
         {
@@ -5213,6 +5354,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "can/tap_rx",
       "refdes": "TP19",
       "terminals": [
         {
@@ -5234,6 +5376,7 @@
       "authored": true,
       "kind": "mosfet",
       "logic_fn": null,
+      "path": "load",
       "refdes": "Q7",
       "terminals": [
         {
@@ -5282,6 +5425,7 @@
       "authored": true,
       "kind": "current_sense",
       "logic_fn": null,
+      "path": "load/sense_amp",
       "refdes": "U5",
       "terminals": [
         {
@@ -5348,6 +5492,7 @@
       "authored": true,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/shunt",
       "refdes": "R62",
       "terminals": [
         {
@@ -5378,6 +5523,7 @@
       "authored": true,
       "kind": "diode",
       "logic_fn": null,
+      "path": "load/gate_clamp",
       "refdes": "D3",
       "terminals": [
         {
@@ -5418,6 +5564,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/gate_series",
       "refdes": "R58",
       "terminals": [
         {
@@ -5449,6 +5596,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/gate_pull",
       "refdes": "R59",
       "terminals": [
         {
@@ -5480,6 +5628,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/gate_bleed",
       "refdes": "R61",
       "terminals": [
         {
@@ -5511,6 +5660,7 @@
       "authored": false,
       "kind": "transistor",
       "logic_fn": null,
+      "path": "load/disable_switch",
       "refdes": "T5",
       "terminals": [
         {
@@ -5551,6 +5701,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/disable_base",
       "refdes": "R57",
       "terminals": [
         {
@@ -5582,6 +5733,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "load/rf_bypass",
       "refdes": "C37",
       "terminals": [
         {
@@ -5613,6 +5765,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/adc_series",
       "refdes": "R44",
       "terminals": [
         {
@@ -5644,6 +5797,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/trip_top",
       "refdes": "R49",
       "terminals": [
         {
@@ -5675,6 +5829,7 @@
       "authored": false,
       "kind": "resistor",
       "logic_fn": null,
+      "path": "load/trip_low",
       "refdes": "R50",
       "terminals": [
         {
@@ -5706,6 +5861,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "load/adc_filter",
       "refdes": "C26",
       "terminals": [
         {
@@ -5737,6 +5893,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "load/trip_filter",
       "refdes": "C45",
       "terminals": [
         {
@@ -5768,6 +5925,7 @@
       "authored": false,
       "kind": "capacitor",
       "logic_fn": null,
+      "path": "load/sense_decouple",
       "refdes": "C28",
       "terminals": [
         {
@@ -5799,6 +5957,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "load/tap_i",
       "refdes": "TP2",
       "terminals": [
         {
@@ -5821,6 +5980,7 @@
       "authored": false,
       "kind": "test_point",
       "logic_fn": null,
+      "path": "load/tap_out",
       "refdes": "TP16",
       "terminals": [
         {
@@ -5842,6 +6002,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "info",
       "refdes": "J6",
       "terminals": [
         {
@@ -5881,6 +6042,7 @@
       "authored": true,
       "kind": "connector",
       "logic_fn": null,
+      "path": "loadout",
       "refdes": "J3",
       "terminals": [
         {
@@ -5911,6 +6073,7 @@
       "authored": true,
       "kind": "mechanical",
       "logic_fn": null,
+      "path": "mech/hole_1",
       "refdes": "MK1",
       "terminals": [
         {
@@ -5932,6 +6095,7 @@
       "authored": true,
       "kind": "mechanical",
       "logic_fn": null,
+      "path": "mech/hole_2",
       "refdes": "MK2",
       "terminals": [
         {
@@ -5953,6 +6117,7 @@
       "authored": true,
       "kind": "mechanical",
       "logic_fn": null,
+      "path": "mech/hole_3",
       "refdes": "MK3",
       "terminals": [
         {
@@ -5974,6 +6139,7 @@
       "authored": true,
       "kind": "mechanical",
       "logic_fn": null,
+      "path": "mech/hole_4",
       "refdes": "MK4",
       "terminals": [
         {
@@ -5995,6 +6161,7 @@
       "authored": true,
       "kind": "fiducial",
       "logic_fn": null,
+      "path": "mech/fiducial_1",
       "refdes": "FID1",
       "terminals": [
         {
@@ -6016,6 +6183,7 @@
       "authored": true,
       "kind": "fiducial",
       "logic_fn": null,
+      "path": "mech/fiducial_2",
       "refdes": "FID2",
       "terminals": [
         {
@@ -6037,6 +6205,7 @@
       "authored": true,
       "kind": "fiducial",
       "logic_fn": null,
+      "path": "mech/fiducial_3",
       "refdes": "FID3",
       "terminals": [
         {
@@ -8371,5 +8540,6 @@
       ],
       "voltage": null
     }
-  ]
+  ],
+  "release": "sha256:29b1dd1ed1fc5180c5f89a36e788b02831684669c535f032f52b4a317da6a5f0"
 }

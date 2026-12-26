@@ -15,6 +15,7 @@
       {
         "chosen_by": "solver",
         "part": "SW-UART",
+        "path": "bitbang",
         "refdes": "U2"
       }
     ],
@@ -22,6 +23,7 @@
       {
         "chosen_by": "solver",
         "part": "MCU-3UART",
+        "path": "mcu",
         "refdes": "U1"
       }
     ],
@@ -29,6 +31,7 @@
       {
         "chosen_by": "solver",
         "part": "uart-peripheral",
+        "path": "periph",
         "refdes": "U3"
       }
     ],
@@ -36,11 +39,13 @@
       {
         "chosen_by": "solver",
         "part": "SRC-3.3V",
+        "path": "supply",
         "refdes": "PS1"
       }
     ]
   },
   "connector_pinout": [],
+  "release": "sha256:253406a5def612c73a7e465f33e72603e4cf36604252f56e824a1c0c878fdbee",
   "series": "A",
   "solver_version": "ga019-trivial-1",
   "stamp": {

@@ -6,6 +6,7 @@
       "authored": false,
       "for_demand": "mcu.pwr",
       "kind": "capacitor",
+      "path": "mcu/pwr/decouple/1",
       "refdes": "C1",
       "terminals": [
         {
@@ -27,6 +28,7 @@
       "authored": false,
       "for_demand": "s1.sensor.pwr",
       "kind": "capacitor",
+      "path": "s1/sensor/pwr/decouple/1",
       "refdes": "C2",
       "terminals": [
         {
@@ -48,6 +50,7 @@
       "authored": false,
       "for_demand": "s2.sensor.pwr",
       "kind": "capacitor",
+      "path": "s2/sensor/pwr/decouple/1",
       "refdes": "C3",
       "terminals": [
         {
@@ -69,6 +72,7 @@
       "authored": true,
       "kind": "source",
       "l1_role": "supply",
+      "path": "supply",
       "refdes": "PS1",
       "terminals": [
         {
@@ -90,6 +94,7 @@
       "authored": false,
       "for_demand": "s1.sensor.i2c",
       "kind": "resistor",
+      "path": "I2C0/pullup/sda",
       "refdes": "R1",
       "terminals": [
         {
@@ -111,6 +116,7 @@
       "authored": false,
       "for_demand": "s1.sensor.i2c",
       "kind": "resistor",
+      "path": "I2C0/pullup/scl",
       "refdes": "R2",
       "terminals": [
         {
@@ -132,6 +138,7 @@
       "authored": true,
       "kind": "mcu",
       "l1_role": "mcu",
+      "path": "mcu",
       "refdes": "U1",
       "terminals": [
         {
@@ -165,6 +172,7 @@
       "authored": true,
       "kind": "sensor",
       "l1_role": "s1.sensor",
+      "path": "s1/sensor",
       "refdes": "U2",
       "terminals": [
         {
@@ -198,6 +206,7 @@
       "authored": true,
       "kind": "sensor",
       "l1_role": "s2.sensor",
+      "path": "s2/sensor",
       "refdes": "U3",
       "terminals": [
         {
@@ -229,6 +238,7 @@
     }
   ],
   "path": "pinmap",
+  "release": "sha256:547add108641fae962aa2ecd5c78130c041d860cf998591a762b7189bb8b7903",
   "solver_version": "ga019-trivial-1",
   "stamp": {
     "locks": {},

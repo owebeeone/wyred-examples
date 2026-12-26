@@ -3,7 +3,7 @@
 Each function takes the block's path in the circuit and returns board words.
 """
 
-from wyred_layout import Group, Near, Room
+from wyred_layout import Group, Near, PadVias, Room
 
 #: The test pads of the RP2040 core, as paths on a board that calls the core "core".
 RP2040_PROBES = tuple("core/" + pad for pad in (
@@ -20,6 +20,7 @@ def rp2040_core(core, room=1.3, reach=4.2):
                   for pin in supply_pins]
     return capacitors + [
         Room(chip, room),                                    # tracks must get out of the chip
+        PadVias(chip, "57"),                                 # its ground, straight to the plane
         Room(flash, 0.45),
         Near(flash + "/c.1", flash + ".VCC", 2.0),
         Near(flash + ".CLK", chip + ".QSPI_SCLK", 9.0),

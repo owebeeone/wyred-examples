@@ -120,7 +120,7 @@ class Crystal12M(Module):
 def _crystal(role, pools):
     k = Kit(role)
     k.part("xtal", "12MHz", "crystal", "Y",
-           part="generic/crystal/3225-4/12mhz", pins=
+           part="yxc/x322512msb4si", pins=
            [("1", "1", "XIN"), ("2", "G", GND),
             ("3", "3", "XTAL_OUT"), ("4", "G", GND)])
     for name, wire in (("c_in", "XIN"), ("c_out", "XTAL_OUT")):

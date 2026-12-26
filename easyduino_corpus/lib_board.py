@@ -25,10 +25,10 @@ def _usb_c(role, pools):
             "SHIELD": GND, "D+": "DP", "D-": "DM", "CC1": "CC1", "CC2": "CC2"}
     k = Kit(role)
     k.part("port", "USB_C_Receptacle_USB2.0", "connector", "J",
-           part="g-switch/gt-usb-7010asv", pins=
+           part="shou-han/type-c-16pin-2md-073", pins=
            [(n, name, ends.get(name))
             for name, nums in db_pins(
-                "components/g-switch/gt/gt-usb-7010asv").items()
+                "components/shou-han/type/type-c-16pin-2md-073").items()
             for n in nums])
     for cc in ("CC1", "CC2"):
         k.res(cc.lower(), "5.1k", cc, GND,
@@ -55,7 +55,7 @@ def _diode_feed(role, pools):
     out = role["capabilities"][0]
     k = Kit(role)
     k.part("diode", "D_Schottky", "diode", "D",
-           part="generic/schottky_diode/sod-123/lcsc-c8598", pins=
+           part="jscj/b5819w-sl", pins=
            [("1", "K", Rail(out["volts"], out["rail"])),
             ("2", "A", by_label(role)["vin"]["volts"])])
     return k.done()
@@ -77,9 +77,9 @@ def _regulator(role, pools):
     ends = {"VI": vin, "VO": drive, "GND": GND}
     k = Kit(role)
     k.part("ldo", "XC6206P332MR", "ldo", "U",
-           part="torex/xc6206p332mr", pins=
+           part="umw/xc6206p332mr", pins=
            [(nums[0], name, ends[name]) for name, nums in db_pins(
-               "components/torex/xc/xc6206p332mr").items()])
+               "components/umw/xc/xc6206p332mr").items()])
     k.cap("c_in", "1uF", vin, "XC6206: 1uF at the input (readme)")
     k.cap("c_out", "1uF", drive, "XC6206: 1uF at the output (readme)")
     return k.done()
@@ -134,7 +134,7 @@ def _led(role, pools):
           None if supply else "LED series resistor (board value)",
           load=bool(supply))
     k.part("led", "LED", "led", "D", [("1", "K", GND), ("2", "A", "A")],
-           part="generic/led/0402/lcsc-c434448")
+           part="yongyu/szyy0402w")
     if not supply:
         k.need("gpio", {"io": "DRIVE"})
     return k.done()

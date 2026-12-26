@@ -105,6 +105,10 @@ thin driver runs
              absent it is SKIPPED with a loud banner; when the KiCad
              toolchain is absent the round-trip degrades loudly
              (KEXPORT_TOOLCHAIN_UNAVAILABLE) rather than a silent green.
+  7. BOARDS FROM SOURCE — run_board_tests.py with wyred-3d's own Python:
+             builds the boards in boards/ from their saved positions and
+             tracks and lets KiCad judge them. A loud SKIP without KiCad or
+             that environment.
 
 as subprocesses over the shared artifact directory (./out by default),
 failing on the FIRST nonzero exit. This driver imports nothing from
@@ -133,6 +137,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent           # wyred-examples/
 WORKSPACE = HERE.parent                           # wyred-wz/
+BOARD_TESTS = HERE / "run_board_tests.py"
+BOARD_PYTHON = WORKSPACE / "wyred-3d" / ".venv" / "bin" / "python"
 
 ENGINE_SRC = WORKSPACE / "wyred" / "src"
 ENGINE_REPO = WORKSPACE / "wyred"
@@ -602,14 +608,30 @@ def main(argv=None) -> int:
             kicad_note = ("kicad round-trip oracle SKIPPED "
                           "(wyred-kicad checkout absent)")
 
+        # Boards from source: builds them for real, so it needs wyred-3d's
+        # environment and KiCad. Without either: a loud SKIP.
+        if BOARD_PYTHON.is_file() and subprocess.run(
+                [str(BOARD_PYTHON), str(BOARD_TESTS), "--can-run"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            label = "6 boards from source (run_board_tests.py)"
+            timings.append((label, _run(label, [BOARD_PYTHON, BOARD_TESTS], cwd)))
+            board_note = "boards from source RAN"
+        else:
+            bang = "!" * 72
+            print("%s\n!!! SKIPPED: boards from source (run_board_tests.py)\n"
+                  "!!! KiCad or %s is missing.\n!!! NOT VERIFIED this run: that the saved "
+                  "boards still match their source\n!!! and pass KiCad's checks.\n%s\n"
+                  % (bang, BOARD_PYTHON, bang), flush=True)
+            board_note = "boards from source SKIPPED (KiCad or wyred-3d absent)"
+
     total = time.monotonic() - t_all
     print("-" * 72)
     for label, dt in timings:
         print("  %-42s %6.2fs" % (label, dt))
     print("  %-42s %6.2fs" % ("total", total))
-    print("RUN_GATE: PASS (%s; %s; %s; %s; %s)"
+    print("RUN_GATE: PASS (%s; %s; %s; %s; %s; %s)"
           % (testplan_note, probes_note, spice_note, placement_note,
-             kicad_note))
+             kicad_note, board_note))
     return 0
 
 

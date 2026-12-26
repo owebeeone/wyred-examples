@@ -22,8 +22,9 @@ Rail = namedtuple("Rail", "volts name")
 # The chip resistors and capacitors these boards use, by the value written in
 # the rule. A value that is not here gets no part: `emit --finished` says so.
 CHIPS = {
-    "resistor": {"1k": "1k", "5.1k": "5.1k", "27R": "27ohm"},
-    "capacitor": {"100nF": "100nf", "1uF": "1uf", "27p": "27pf"}}
+    "resistor": {"1k": "1k", "5.1k": "5.1k", "27R": "27ohm", "33R": "33ohm", "10k": "10k",
+                 "22.1k": "22.1k", "100k": "100k"},
+    "capacitor": {"100nF": "100nf", "1uF": "1uf", "27p": "27pf", "22pF": "22pf"}}
 PARTS_DB = Path(__file__).resolve().parents[2] / "wyred-parts" / "db"
 
 
@@ -90,7 +91,7 @@ class Kit:
             elif end is not None:
                 role = "signal"
                 self.wires.setdefault(end, []).append((i, number))
-            if kind in ("resistor", "capacitor", "led") and not load:
+            if kind in ("resistor", "capacitor", "led", "tvs_diode") and not load:
                 role, volts = "passive", {}
             proto.terminals.append(term(number, role, function, **volts))
         self.parts.append(proto)
@@ -99,9 +100,9 @@ class Kit:
         self.part(name, value, "resistor", "R",
                   [("1", "", a), ("2", "", b)], why, **kw)
 
-    def cap(self, name, value, a, why, b=GND):
+    def cap(self, name, value, a, why, b=GND, **kw):
         self.part(name, value, "capacitor", "C",
-                  [("1", "", a), ("2", "", b)], why)
+                  [("1", "", a), ("2", "", b)], why, **kw)
 
     def pad(self, name, end, why=None):
         self.part(name, "TestPoint_pad", "test_point", "TP",

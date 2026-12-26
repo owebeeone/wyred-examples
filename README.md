@@ -53,6 +53,10 @@ board-agreement probes. It also runs by itself, with nothing emitted first.
 
 Results and language gaps: `easyduino-encoding-notes.md`.
 
+The same corpus holds two boards of our own for Espressif radio modules. `RadioBoard` in
+`esp32_c5_board.py` never names a module's pin; `lib_esp32c5.py` and `lib_esp32s31.py` bring
+the ESP32-C5 and ESP32-S31 cores.
+
 ## Deferred
 
 Not yet migrated from the ga019 tree:
@@ -69,4 +73,6 @@ Not yet migrated from the ga019 tree:
 
 `boards/` describes physical boards: outline, placement rules, copper and lettering.
 `boards/saved/` holds the positions and tracks chosen for them. Build and check them with
-`../wyred-3d/.venv/bin/python run_board_tests.py` (needs KiCad; see `../wyred-3d/README.md`).
+`../wyred-3d/.venv/bin/python run_board_tests.py` (RP2040) and
+`../wyred-3d/.venv/bin/python run_radio_board_tests.py` (ESP32-C5 and ESP32-S31). Both need
+KiCad; see `../wyred-3d/README.md`.

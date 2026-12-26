@@ -33,8 +33,21 @@ def _usb_c(role, pools):
     for cc in ("CC1", "CC2"):
         k.res(cc.lower(), "5.1k", cc, GND,
               "USB-C device: 5.1k from each CC pin to ground")
+    if role["kind"] == "usb_c_port_guarded":
+        for line, end in (("vbus", ends["VBUS"]), ("dp", "DP"), ("dm", "DM")):
+            k.part("surge_" + line, "LESD5D5.0CT1G", "tvs_diode", "D",
+                   [("1", "", end), ("2", "", GND)],
+                   "a surge diode at the socket on each line a finger can reach",
+                   part="lrc/lesd5d5.0ct1g")
     k.need("usb", {"dp": "DP", "dm": "DM"})
     return k.done()
+
+
+class GuardedUsbCPort(UsbCPort):
+    """The same socket with a surge diode on the supply and on both data lines, as on
+    Espressif's own boards."""
+
+    kind = "usb_c_port_guarded"
 
 
 # --- supplies ---------------------------------------------------------------
@@ -85,6 +98,39 @@ def _regulator(role, pools):
     return k.done()
 
 
+class Buck33(Module):
+    """TLV62569 step-down switcher: enough for a radio module, which needs 0.6 A. The chip
+    and its coil could give 1.9 A; the feed diode allows 1 A in, and a plain USB port less.
+    Values from TI's datasheet (SLVSDG1C, section 8.2), checked against it, and the feedback
+    parts from Espressif's S31-Function-CoreBoard-1, which has the same regulator."""
+
+    kind = "buck_3v3"
+    vin_volts = param(4.7)
+    vin = demand("power", volts=late("vin_volts"))
+    out = provide("power", volts=3.3, rail="+3V3", max_ma=1000)
+
+
+def _buck(role, pools):
+    vin, out = by_label(role)["vin"]["volts"], role["capabilities"][0]
+    drive = Rail(out["volts"], out["rail"])
+    ends = {"VIN": vin, "EN": vin, "GND": GND, "SW": "SW", "FB": "FB"}
+    k = Kit(role)
+    k.part("buck", "TLV62569DBV", "buck_regulator", "U", part="ti/tlv62569dbvr", pins=
+           [(nums[0], name, ends[name]) for name, nums in db_pins(
+               "components/ti/tlv/tlv62569dbvr").items()])
+    k.part("coil", "2.2uH", "inductor", "L", [("1", "", "SW"), ("2", "", drive)],
+           "TLV62569: 2.2uH", part="sunlord/wpn252012h2r2mt")
+    k.cap("c_in", "10uF", vin, "TLV62569: at least 4.7uF at the input",
+          part="samsung/cl21a106kaynnne")
+    k.cap("c_out", "22uF", drive, "TLV62569: 10uF to 47uF at the output",
+          part="samsung/cl21a226maqnnne")
+    why = "output = 0.6 V x (1 + 100k / 22.1k) = 3.31 V"
+    k.res("r_top", "100k", drive, "FB", why)
+    k.res("r_low", "22.1k", "FB", GND, why)
+    k.cap("c_ff", "22pF", drive, "passes fast changes to the feedback pin", b="FB")
+    return k.done()
+
+
 class SupplySense(Module):
     """Tells a processor pin whether a supply is present, through a divider
     built from one resistor value."""
@@ -115,6 +161,13 @@ def _supply_sense(role, pools):
 
 # --- lights, buttons, test pads ---------------------------------------------
 
+class StatusLed(Module):
+    """A light on the one pin that the core keeps for it. That pin is on a header as well."""
+
+    kind = "indicator_led"
+    drive = demand("status_io")
+
+
 class PowerLed(Module):
     kind = "indicator_led"
     pwr = demand("power", volts=3.3)
@@ -136,7 +189,7 @@ def _led(role, pools):
     k.part("led", "LED", "led", "D", [("1", "K", GND), ("2", "A", "A")],
            part="yongyu/szyy0402w")
     if not supply:
-        k.need("gpio", {"io": "DRIVE"})
+        k.need(role["demands"][0]["iface"], {"io": "DRIVE"})
     return k.done()
 
 
@@ -180,6 +233,7 @@ def _supply_taps(role, pools):
 
 HEADERS = {                       # value on the schematic -> database part
     "Conn_01x03": "generic/pin_header/2.54mm/1x03",
+    "Conn_01x16": "generic/pin_header/2.54mm/1x16",
     "Conn_01x20": "generic/pin_header/2.54mm/1x20",
     "Conn_01x03_MountingPin": "jst/bm03b-srss-tb"}
 
@@ -194,6 +248,21 @@ class PinHeader(Module):
     mount = param(())
     body = provide("connector_body", positions=late("positions"),
                    part=late("part"), mount=late("mount"))
+
+
+class ModuleHeader(PinHeader):
+    """One side of a radio board. ``idle`` positions join nothing: another maker's board has
+    a signal there, so ground could short an accessory made for it."""
+
+    positions = param(16)
+    part = param("Conn_01x16")
+    idle = param(())
+    body = provide("connector_body", positions=late("positions"),
+                   part=late("part"), mount=late("mount"), idle=late("idle"))
+
+
+#: What a header calls the wire of a one-wire signal.
+WIRE = {"reset_n": "line", "boot_n": "line"}
 
 
 class DebugHeader(PinHeader):
@@ -212,7 +281,8 @@ def _pin_header(role, pools):
             ports.append(("%s#%s" % (d["iface"], label),
                           [{"d%d" % n: w for n, w in enumerate(wires)}]
                           if d["iface"] == "debug"
-                          else [{"io": w} for w in wires]))
+                          else [{WIRE.get(d["iface"], "io"): w} for w in wires]))
+    ends.update({p: None for p in attr(role, "idle", ())})
     rows = [(str(p), "Pin_%d" % p, ends.get(p, GND))
             for p in range(1, attr(role, "positions") + 1)]
     rows += [(m, "Mount", GND) for m in attr(role, "mount")]
@@ -225,6 +295,8 @@ def _pin_header(role, pools):
 
 
 register_builder("usb_c_port", _usb_c)
+register_builder("usb_c_port_guarded", _usb_c)
+register_builder("buck_3v3", _buck)
 register_builder("diode_feed", _diode_feed)
 register_builder("regulator_3v3", _regulator)
 register_builder("supply_sense", _supply_sense)

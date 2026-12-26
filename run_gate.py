@@ -138,6 +138,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent           # wyred-examples/
 WORKSPACE = HERE.parent                           # wyred-wz/
 BOARD_TESTS = HERE / "run_board_tests.py"
+RADIO_BOARD_TESTS = HERE / "run_radio_board_tests.py"
 BOARD_PYTHON = WORKSPACE / "wyred-3d" / ".venv" / "bin" / "python"
 
 ENGINE_SRC = WORKSPACE / "wyred" / "src"
@@ -615,10 +616,12 @@ def main(argv=None) -> int:
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
             label = "6 boards from source (run_board_tests.py)"
             timings.append((label, _run(label, [BOARD_PYTHON, BOARD_TESTS], cwd)))
+            label = "7 radio boards (run_radio_board_tests.py)"
+            timings.append((label, _run(label, [BOARD_PYTHON, RADIO_BOARD_TESTS], cwd)))
             board_note = "boards from source RAN"
         else:
             bang = "!" * 72
-            print("%s\n!!! SKIPPED: boards from source (run_board_tests.py)\n"
+            print("%s\n!!! SKIPPED: boards from source (run_board_tests.py, run_radio_board_tests.py)\n"
                   "!!! KiCad or %s is missing.\n!!! NOT VERIFIED this run: that the saved "
                   "boards still match their source\n!!! and pass KiCad's checks.\n%s\n"
                   % (bang, BOARD_PYTHON, bang), flush=True)

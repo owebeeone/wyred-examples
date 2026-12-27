@@ -229,6 +229,53 @@ def _supply_taps(role, pools):
     return k.done()
 
 
+class JigPads(Module):
+    """Bare pads for the probes of a factory jig: enough to power a radio board, load its
+    program by USB or by the serial port, debug it by JTAG, and test that it works.
+
+    ``loop_a`` and ``loop_b`` are ordinary pins: a test program drives one and reads the other.
+    The light's pin is there so that the jig can see the light's signal. All of these are on a
+    header or the socket too; a pad only saves the jig from touching those."""
+
+    kind = "jig_pads"
+    vbus = demand("power", volts=5.0)
+    vsys = demand("power", volts=4.7)
+    v33 = demand("power", volts=3.3)
+    usb = demand("usb")
+    reset = demand("reset_n")
+    boot = demand("boot_n")
+    debug = demand("debug")
+    tms = demand("jtag_tms")
+    tdi = demand("jtag_tdi")
+    tck = demand("jtag_tck")
+    tdo = demand("jtag_tdo")
+    loop_a = demand("loop_a")
+    loop_b = demand("loop_b")
+    status = demand("status_io")
+
+
+#: Signals of each connection a jig probes, with the pad each one gets.
+JIG = {"usb": {"dp": "dp", "dm": "dm"}, "reset_n": {"line": "reset"}, "boot_n": {"line": "boot"},
+       "debug": {"d0": "tx", "d1": "rx"}, "status_io": {"io": "status"},
+       "jtag_tms": {"io": "tms"}, "jtag_tdi": {"io": "tdi"}, "jtag_tck": {"io": "tck"},
+       "jtag_tdo": {"io": "tdo"}, "loop_a": {"io": "io_a"}, "loop_b": {"io": "io_b"}}
+
+
+def _jig_pads(role, pools):
+    big = {"footprint": "testpoint/testpoint_pad_d1.5mm"}     # 1.5 mm across
+    k = Kit(role)
+    for label, d in by_label(role).items():
+        if d["iface"] == "power":
+            k.pad(label, d["volts"], **big)
+    for name in ("gnd1", "gnd2"):
+        k.pad(name, GND, **big)
+    for iface, wires in JIG.items():
+        for pad in wires.values():
+            k.pad(pad, pad, **big)
+        k.need(iface, wires)
+    return k.done()
+
+
 # --- connectors that carry the core's signals -------------------------------
 
 HEADERS = {                       # value on the schematic -> database part
@@ -303,4 +350,5 @@ register_builder("supply_sense", _supply_sense)
 register_builder("indicator_led", _led)
 register_builder("button_to_ground", _button)
 register_builder("supply_taps", _supply_taps)
+register_builder("jig_pads", _jig_pads)
 register_builder("pin_header", _pin_header)

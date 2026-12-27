@@ -7,8 +7,8 @@ accessory made for that board fits this one.
 
 from wyred import Module, demand, expect_current, expect_rail, ground, param, rail, use
 from easyduino_corpus.lib_board import (
-    BootButton, Buck33, DiodeFeed, GuardedUsbCPort, ModuleHeader, PowerLed, ResetButton,
-    StatusLed, SupplyTaps)
+    BootButton, Buck33, DiodeFeed, GuardedUsbCPort, JigPads, ModuleHeader, PowerLed, ResetButton,
+    StatusLed)
 from easyduino_corpus.lib_esp32c5 import Esp32C5Core
 
 
@@ -25,7 +25,7 @@ class RadioBoard(Module):
     status_led = use(StatusLed)
     boot_button = use(BootButton)
     reset_button = use(ResetButton)
-    taps = use(SupplyTaps)
+    jig = use(JigPads)
 
     logic_supply = expect_rail("+3V3", tol_pct=5)
     supply_current = expect_current("+3V3", max_ma=600.0, state="active")
@@ -37,8 +37,12 @@ class C5Left(ModuleHeader):
     v33 = demand("power", volts=3.3, pins=(1,))
     vsys = demand("power", volts=4.7, pins=(14,))
     reset = demand("reset_n", pins=(2,))
-    startup = demand("startup_pin", qty=5, pins=(3, 4, 8, 12, 13))
-    io = demand("gpio", qty=3, pins=(5, 9, 10))
+    startup = demand("startup_pin", qty=3, pins=(8, 12, 13))
+    tms = demand("jtag_tms", pins=(3,))
+    tdi = demand("jtag_tdi", pins=(4,))
+    io = demand("gpio", pins=(5,))
+    loop_a = demand("loop_a", pins=(9,))
+    loop_b = demand("loop_b", pins=(10,))
     analog = demand("adc", qty=2, pins=(6, 7))
     status = demand("status_io", pins=(11,))
 
@@ -50,7 +54,8 @@ class C5Right(ModuleHeader):
     debug = demand("debug", pins=(2, 3))
     io = demand("gpio", qty=2, pins=(4, 5))
     startup = demand("startup_pin", qty=1, pins=(7,))
-    analog = demand("adc", qty=2, pins=(8, 9))
+    tck = demand("jtag_tck", pins=(8,))
+    tdo = demand("jtag_tdo", pins=(9,))
     boot = demand("boot_n", pins=(11,))
 
 

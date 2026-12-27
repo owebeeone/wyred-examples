@@ -55,7 +55,8 @@ Results and language gaps: `easyduino-encoding-notes.md`.
 
 The same corpus holds two boards of our own for Espressif radio modules. `RadioBoard` in
 `esp32_c5_board.py` never names a module's pin; `lib_esp32c5.py` and `lib_esp32s31.py` bring
-the ESP32-C5 and ESP32-S31 cores.
+the ESP32-C5 and ESP32-S31 cores. Both have the same pads for a factory jig (`JigPads`) and the same two
+holes for its dowel pins.
 
 ## Deferred
 

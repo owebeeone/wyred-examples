@@ -104,10 +104,9 @@ class Kit:
         self.part(name, value, "capacitor", "C",
                   [("1", "", a), ("2", "", b)], why, **kw)
 
-    def pad(self, name, end, why=None):
+    def pad(self, name, end, why=None, footprint="rp2040_lib/testpoint_pad"):
         self.part(name, "TestPoint_pad", "test_point", "TP",
-                  [("1", "", end)], why,
-                  footprint="rp2040_lib/testpoint_pad")
+                  [("1", "", end)], why, footprint=footprint)
 
     def _port(self, side, key, units):
         iface = key.split("#")[0]

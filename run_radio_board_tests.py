@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import shutil
 import sys
 import tempfile
@@ -35,16 +36,42 @@ BOARDS = {
     "esp32_s31": ("Esp32S31", "esp32_s31_board", "esp32-s31-wroom-1-n16r8v",
                   "IO36 IO37 IO60 IO61", "IO61", ("IO33", "IO34"), 6.0)}
 
-NO_BODY = {"wyred:testpoint_pad"}                      # bare copper, nothing to draw
+NO_BODY = {"wyred:testpoint_pad_d1.5mm", "wyred:registration_hole_2.1mm"}     # nothing to draw
+
+#: What the jig's pads must reach: the module's pins by the datasheets' names (table 3-1 of
+#: both, for the serial port and JTAG), or a supply. USB is on the socket's side of its resistors.
+JIG = {"esp32_c5": {"TX": "TX0", "RX": "RX0", "EN": "EN", "BOOT": "IO28", "LED": "IO10", "TMS": "IO2",
+                    "TDI": "IO3", "TCK": "IO4", "TDO": "IO5", "A": "IO8", "B": "IO9"},
+       "esp32_s31": {"TX": "TX0", "RX": "RX0", "EN": "EN", "BOOT": "IO61", "LED": "IO35", "TMS": "IO57",
+                     "TDI": "IO56", "TCK": "IO55", "TDO": "IO54", "A": "IO6", "B": "IO7"}}
+#: Middles of the holes for the jig's dowel pins, from the corner at the socket, and their size.
+REGISTRATION, REGISTRATION_SIZE = [(5.2, 2.2), (20.2, 2.2)], 2.1
+JIG_SUPPLIES = {"5V": "VSYS", "VBUS": "VBUS", "3V3": "+3V3", "GND": "GND"}
 
 _READ = """
-import json, sys, pcbnew
+import json, math, sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1])
 b.BuildConnectivity()
 at = lambda q: [pcbnew.ToMM(q.x), pcbnew.ToMM(q.y)]
 prints = {f.GetReference(): f for f in b.GetFootprints()}
 module = prints[sys.argv[2]]
 edge = b.GetBoardEdgesBoundingBox()
+holes = [p for f in b.GetFootprints() if f.GetReference().startswith("H") for p in f.Pads()]
+
+
+def near_copper(hole, mm=0.45):
+    # any copper within this distance of the hole: tracks, vias, pads, and the filled areas
+    middle, reach = hole.GetPosition(), hole.GetDrillSize().x // 2 + pcbnew.FromMM(mm)
+    found = [t.GetNetname() for t in b.GetTracks() if t.HitTest(middle, reach)]
+    found += [p.GetNetname() for p in b.GetPads() if p.GetNumber() and p.HitTest(middle, reach)]
+    ring = [pcbnew.VECTOR2I(int(middle.x + reach * math.cos(k * math.pi / 36)),
+                            int(middle.y + reach * math.sin(k * math.pi / 36))) for k in range(72)]
+    for z in b.Zones():
+        found += [z.GetNetname() for layer in z.GetLayerSet().Seq()
+                  if any(z.HitTestFilledArea(layer, q, 0) for q in ring)]
+    return found
+
+
 copper = [t.GetBoundingBox() for t in b.GetTracks()]
 print("PADS " + json.dumps({
     "pads": [(r, p.GetNumber(), p.GetNetname()) for r, f in prints.items() for p in f.Pads()],
@@ -59,6 +86,12 @@ print("PADS " + json.dumps({
     "copper_top": min(pcbnew.ToMM(c.GetTop()) for c in copper),
     "rows": {r: [[p.GetNumber(), p.GetNetname(), *at(p.GetPosition())] for p in prints[r].Pads()]
              for r in sys.argv[3:]},
+    "jig": [[p.GetNetname(), *at(p.GetPosition()), pcbnew.ToMM(p.GetSizeX()), p.IsOnLayer(pcbnew.B_Cu)
+             and p.IsOnLayer(pcbnew.B_Mask)] for r, f in prints.items() if r.startswith("TP") for p in f.Pads()],
+    "holes": [[*at(p.GetPosition()), pcbnew.ToMM(p.GetDrillSize().x), p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH,
+               near_copper(p)] for p in holes],
+    "copper_far": bool(holes and near_copper(holes[0], 6)),
+    "south_west": [pcbnew.ToMM(edge.GetLeft()), pcbnew.ToMM(edge.GetBottom())],
     "texts": [[t.GetText(), *at(t.GetBoundingBox().GetCenter())] for t in b.GetDrawings()
               if t.GetClass() == "PCB_TEXT" and t.GetLayer() == pcbnew.B_SilkS]}))
 """
@@ -114,6 +147,7 @@ def circuit_faults(circuit, startup, boot, usb):
         bad.append("VBUS has no surge diode")
     for p in startup.split():
         extra = {path for path, _ in nets.get(pin.get(p), [])} - {"core/module", "left", "right"}
+        extra = {path for path in extra if not path.startswith("jig/")}      # bare copper
         if p == boot:
             extra -= {"boot_button", "core/module/r_boot"}
         if extra:
@@ -170,7 +204,7 @@ class BadLight(RadioBoard, intent="bad_light"):
 
 
 class BadLightChosen(Refinement, of="bad_light", emits="bad_light_chosen"):
-    ops = (pin("light.drive", unit=5, pool_name="%s"),)
+    ops = (pin("light.drive", unit=0, pool_name="%s"),)
 ''' % "core.module.startup")
     done = run([sys.executable, "-m", "wyred.emit", "--corpus-dir", corpus, "--out", tmp / "bad",
                 "--parts-db", DB])
@@ -193,6 +227,36 @@ def names(circuit, rows, texts):
     return count, wrong
 
 
+def jig_faults(circuit, found, want):
+    """The name printed below each pad says what the pad joins, and a probe can reach it.
+    Returns the pads as {(x, y) from the board's corner at the socket: name}, and the faults."""
+    _, nets = joined(circuit)
+    west, south = found["south_west"]
+    pads, wrong = {}, []
+    for net, x, y, across, open_ in found["jig"]:
+        name = min((t for t in found["texts"] if abs(t[1] - x) < 0.8 and 0 < t[2] - y < 2.5),
+                   key=lambda t: t[2] - y, default=["nothing"])[0]
+        pads[round(x - west, 2), round(south - y, 2)] = name
+        ends = nets.get(net, [])
+        if name in ("D+", "D-"):
+            good = ("usb", name) in ends
+        elif name in JIG_SUPPLIES:
+            good = net == JIG_SUPPLIES[name]
+        else:
+            good = name in want and ("core/module", want[name]) in ends
+        if not good:
+            wrong.append("%s is on %s" % (name, net))
+        if across < 1.5 or not open_:
+            wrong.append("%s is not a bare 1.5 mm pad on the back" % name)
+    missing = {*want, *JIG_SUPPLIES, "D+", "D-"} - set(pads.values())
+    if missing:
+        wrong.append("no pad for %s" % ", ".join(sorted(missing)))
+    spots = list(pads)
+    if min(math.dist(a, b) for i, a in enumerate(spots) for b in spots[:i]) < 2.54:
+        wrong.append("two pads are too close for ordinary probes")
+    return pads, wrong
+
+
 def without_shape(made):
     """Footprints on a finished board that the 3D model can only draw as a plain box."""
     from wyred_3d import generate, models
@@ -211,7 +275,7 @@ def one_board(python, source, emit, tmp):
     told = [(done.returncode == 0, "the board builds, with no error in KiCad\n     "
              + done.stdout.strip().replace("\n", "\n     "))]
     if done.returncode:
-        return told
+        return told, None
     circuit = json.loads((emit / (circuit_name + ".l2.json")).read_text())
     ref = {c["path"]: c["refdes"] for c in circuit["components"]}
     text = run([python, "-c", _READ, out / (name + ".kicad_pcb"), ref["core/module"], ref["left"],
@@ -230,6 +294,16 @@ def one_board(python, source, emit, tmp):
                  "the aerial's %.1f mm hang past the edge, with no copper there" % aerial))
     count, wrong = names(circuit, found["rows"], found["texts"])
     told.append((not wrong, "all %d header pins have their own name beside them %s" % (count, wrong or "")))
+    pads, wrong = jig_faults(circuit, found, JIG[source])
+    told.append((not wrong and len(pads) == 18, "all %d jig pads join what is printed below them, and a "
+                 "probe can reach them %s" % (len(pads), wrong or "")))
+    west, south = found["south_west"]
+    drilled = sorted((x - west, south - y) for x, y, *_ in found["holes"])
+    placed = len(drilled) == 2 and all(math.dist(a, b) < 0.1 for a, b in zip(drilled, REGISTRATION))
+    good = all(size == REGISTRATION_SIZE and bare and not near for _, _, size, bare, near in found["holes"])
+    told.append((placed and good, "two bare holes of 2.1 mm take the jig's dowel pins, with no "
+                 "copper within 0.45 mm %s" % ("" if placed and good else found["holes"])))
+    told.append((found["copper_far"], "copper farther away is seen, so that check can fail"))
     faults = circuit_faults(circuit, startup, boot, usb)
     told.append((not faults, "reset, boot, USB, surge diodes and start-up pins are as Espressif asks %s"
                  % (faults or "")))
@@ -277,9 +351,11 @@ def one_board(python, source, emit, tmp):
     def weak(c):
         next(x for x in c["components"] if x["path"] == "reg/r_low").update(value="100k")
     told += [(bool(circuit_faults(broken(swap), startup, boot, usb)), "crossed USB lines are caught"),
+             (bool(jig_faults(circuit, found, dict(JIG[source], TDI=JIG[source]["TDO"]))[1]),
+              "a jig pad on the wrong pin is caught"),
              (bool(circuit_faults(broken(load), startup, boot, usb)), "a light on a start-up pin is caught"),
              (bool(supply_faults(broken(weak), module)[1]), "a wrong feedback resistor is caught")]
-    return told
+    return told, pads
 
 
 def main() -> int:
@@ -297,10 +373,16 @@ def main() -> int:
         with ThreadPoolExecutor(3) as pool:
             light = pool.submit(light_on_start_up_pin, tmp)
             boards = {s: pool.submit(one_board, python, s, tmp / "emit", tmp) for s in BOARDS}
+            jigs = []
             for source, result in boards.items():
                 print("== %s ==" % source)
-                for good, what in result.result():
+                told, pads = result.result()
+                jigs.append(pads)
+                for good, what in told:
                     ok(good, what)
+            print("== both ==")
+            ok(jigs[0] is not None and jigs[0] == jigs[1], "one jig fits both boards: each pad is at the same "
+               "place, measured from the corner at the socket")
             good, text = light.result()
             ok(good, "asking for a light on a start-up pin is refused %s" % ("" if good else text))
     print("%s: %d failed" % ("FAIL" if tools.FAILED else "PASS", len(tools.FAILED)))

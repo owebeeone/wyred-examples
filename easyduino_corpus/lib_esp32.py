@@ -10,6 +10,9 @@ gets only what it asks for:
   "status_io"    one ordinary pin that a light may share with a header
 
 A light asks for "gpio" or "status_io", so it can never be put on a start-up pin.
+The pins a factory jig needs are kept apart as well, each under its own name: "jtag_tms",
+"jtag_tdi", "jtag_tck", "jtag_tdo", and "loop_a" and "loop_b" for a test of ordinary pins. A
+header and a bare pad may share them. Nothing else may: the C5 reads two of them at its start.
 Values are from Espressif's module datasheets (section 9) and hardware design guides.
 """
 
@@ -17,12 +20,14 @@ from wyred.parts import register_builder
 from easyduino_corpus.kit import GND, Kit, by_label, db_pins
 
 
-def esp32_module(kind, entry, part, value, usb, boot, gpio, adc, startup, status):
+def esp32_module(kind, entry, part, value, usb, boot, gpio, adc, startup, status,
+                 jtag, loop):
     """Register the part builder for one module. Pins are given by datasheet name;
-    ``usb`` is (D-, D+)."""
+    ``usb`` is (D-, D+), ``jtag`` is (TMS, TDI, TCK, TDO), and ``loop`` is two
+    ordinary pins."""
     pins = db_pins(entry)
     pools = {"gpio": gpio, "adc": adc, "startup_pin": startup}
-    used = [*usb, boot, status, *gpio, *adc, *startup, "TX0", "RX0", "EN"]
+    used = [*usb, boot, status, *gpio, *adc, *startup, *jtag, *loop, "TX0", "RX0", "EN"]
     if len(set(used)) != len(used):
         raise ValueError("%s: a pin is given two uses" % kind)
 
@@ -52,6 +57,9 @@ def esp32_module(kind, entry, part, value, usb, boot, gpio, adc, startup, status
         k.give("boot_n", {"line": boot})
         k.give("debug", {"d0": "TX0", "d1": "RX0"})     # a serial port
         k.give("status_io", {"io": status})
+        for iface, pin in zip(("jtag_tms", "jtag_tdi", "jtag_tck", "jtag_tdo", "loop_a", "loop_b"),
+                              (*jtag, *loop)):
+            k.give(iface, {"io": pin})
         return k.done()
 
     register_builder(kind, build)

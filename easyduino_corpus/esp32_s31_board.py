@@ -15,13 +15,19 @@ class S31Header(ModuleHeader):
 class S31Left(S31Header):
     v33 = demand("power", volts=3.3, pins=(1,))
     reset = demand("reset_n", pins=(2,))
-    io = demand("gpio", qty=14, pins=(3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17))
+    io = demand("gpio", qty=12, pins=(3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17))
+    loop_a = demand("loop_a", pins=(9,))
+    loop_b = demand("loop_b", pins=(10,))
     status = demand("status_io", pins=(11,))
     vsys = demand("power", volts=4.7, pins=(18,))
 
 
 class S31Right(S31Header):
-    analog = demand("adc", qty=10, pins=(2, 3, 6, 7, 8, 9, 10, 11, 12, 13))
+    tms = demand("jtag_tms", pins=(2,))
+    tdi = demand("jtag_tdi", pins=(3,))
+    tck = demand("jtag_tck", pins=(6,))
+    tdo = demand("jtag_tdo", pins=(7,))
+    analog = demand("adc", qty=6, pins=(8, 9, 10, 11, 12, 13))
     debug = demand("debug", pins=(4, 5))
     boot = demand("boot_n", pins=(14,))
     startup = demand("startup_pin", qty=2, pins=(15, 19))
